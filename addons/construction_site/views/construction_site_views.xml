@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- 1. Vue liste : le tableau des chantiers -->
+    <record id="construction_site_view_list" model="ir.ui.view">
+        <field name="name">construction.site.list</field>
+        <field name="model">construction.site</field>
+        <field name="arch" type="xml">
+            <list decoration-success="state == 'done'">
+                <field name="name"/>
+                <field name="customer"/>
+                <field name="start_date"/>
+                <field name="budget" sum="Total"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- 2. Vue formulaire : la fiche d'un chantier -->
+    <record id="construction_site_view_form" model="ir.ui.view">
+        <field name="name">construction.site.form</field>
+        <field name="model">construction.site</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="state" widget="statusbar" options="{'clickable': '1'}"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="customer"/>
+                        </group>
+                        <group>
+                            <field name="start_date"/>
+                            <field name="budget"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- 3. Action : ouvre les chantiers, en liste puis en fiche -->
+    <record id="construction_site_action" model="ir.actions.act_window">
+        <field name="name">Chantiers</field>
+        <field name="res_model">construction.site</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- 4. Menus : l'application, puis l'entrée qui lance l'action -->
+    <menuitem id="construction_site_menu_root" name="Chantiers"/>
+    <menuitem id="construction_site_menu_sites" name="Chantiers"
+              parent="construction_site_menu_root" action="construction_site_action"/>
+
+</odoo>
