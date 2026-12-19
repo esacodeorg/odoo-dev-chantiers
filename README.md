@@ -40,14 +40,21 @@ docker-compose.yml          Odoo 20 + PostgreSQL 17
 
 ## Vidéos
 
-Chaque vidéo a son étiquette Git : `git checkout video-03` affiche le code tel qu'à la fin de la vidéo 3.
+Chaque vidéo a son étiquette Git : `git checkout video-04` affiche le code tel qu'à la fin de la vidéo 4.
 
-| N° | Vidéo | Code |
-|---|---|---|
-| 00 | Bienvenue dans la série | — |
-| 01 | Comprendre Odoo en 3 minutes | — |
-| 02 | Installer Odoo 20 avec Docker | `video-02` |
-| 03 | Ton premier module | `video-03` |
+| N° | Vidéo | Guide | Code |
+|---|---|---|---|
+| 00 | Bienvenue dans la série | — | — |
+| 01 | Comprendre Odoo en 3 minutes | — | — |
+| 02 | Installer Odoo 20 avec Docker | [docs/02](docs/02-installer-odoo-docker.md) | `video-02` |
+| 03 | Le mode développeur et le code source d'Odoo | [docs/03](docs/03-mode-developpeur-et-code-source.md) | — |
+| 04 | Ton premier module | [docs/04](docs/04-premier-module.md) | `video-04` |
+
+## Avant de développer
+
+1. **Paramétrer** : Odoo le fait-il déjà ?
+2. **Utiliser l'existant** : une application Odoo ou un module de l'[App Store](https://apps.odoo.com) (version 20.0) répond-il au besoin ?
+3. **Développer** en dernier recours, dans un module séparé, sans jamais modifier le code d'Odoo.
 
 ## Licence
 
