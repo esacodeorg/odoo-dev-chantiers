@@ -44,3 +44,4 @@ docker compose ps
 
 - **Port 8069 déjà utilisé** : copier `.env.example` en `.env` et changer `ODOO_PORT`.
 - **Page qui ne s'affiche pas** : attendre quelques secondes, puis `docker compose logs -f odoo`.
+- **Journal « HTTP service running on 127.0.0.1:8069 » mais page inaccessible** : Odoo 20 écoute par défaut sur 127.0.0.1. Garder `http_interface = 0.0.0.0` dans `config/odoo.conf`.
