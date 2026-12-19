@@ -11,19 +11,22 @@ Une icône 🐞 apparaît dans la barre du haut.
 
 ## Trouver le nom technique d'un champ
 
-Survoler l'étiquette d'un champ dans une fiche : une bulle affiche le **champ** (`partner_id`), son **type** (`many2one`), le **modèle** (`sale.order`) et le **module** qui l'a créé.
+En mode développeur, un petit **?** apparaît à côté de chaque étiquette. Le survoler affiche le **champ** (`partner_id`), son **type** (`many2one`), le **modèle** (`sale.order`) et le **module** qui l'a créé.
 
 ## Voir les modèles, les champs, les vues
 
 | Où | Ce qu'on y trouve |
 |---|---|
-| 🐞 → Modifier la vue : Formulaire | le XML de l'écran affiché |
-| 🐞 → Voir les champs | tous les champs du modèle |
-| Paramètres → Technique → Modèles | chaque modèle et ses champs |
-| Paramètres → Technique → Vues | toutes les vues XML |
-| Paramètres → Technique → Actions de fenêtre / Menus | actions et menus |
+| 🐞 → Afficher : Form | le XML de l'écran affiché |
+| 🐞 → Champs | tous les champs du modèle |
+| 🐞 → Droits d'accès | qui peut lire, créer, modifier, supprimer |
+| Paramètres → Technique → Structure de la base de données → Modèles / Champs | chaque modèle et ses champs |
+| Paramètres → Technique → Interface utilisateur → Vues / Rubriques | toutes les vues XML et tous les menus |
+| Paramètres → Technique → Actions → Actions de fenêtre | les actions qui ouvrent les écrans |
 
-> On **regarde** ici, on ne modifie pas : une modification faite dans l'interface est perdue à la prochaine mise à jour. Le bon endroit, c'est notre module.
+> On **regarde** ici, on ne modifie pas : une modification faite dans l'interface se perd à la mise à jour et n'est pas versionnée. Le bon endroit, c'est notre module.
+>
+> 🐞 → **Devenez un superutilisateur** donne tous les droits, sans aucune règle d'accès. Utile pour enquêter, jamais pour travailler au quotidien.
 
 ## Le code source d'Odoo
 
