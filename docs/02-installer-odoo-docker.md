@@ -30,6 +30,8 @@ docker compose ps
 
 3. Ouvrir http://localhost:8069 et créer une base (cocher « données de démonstration » pour s'entraîner).
 
+> Odoo **Community** : certaines applications vues ailleurs (Studio, comptabilité complète…) sont réservées à Enterprise. Elles n'apparaîtront pas ici, c'est normal.
+
 ## Au quotidien
 
 | Commande | Rôle |
