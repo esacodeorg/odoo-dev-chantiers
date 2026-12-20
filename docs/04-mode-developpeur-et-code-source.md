@@ -39,6 +39,18 @@ En mode développeur, un petit **?** apparaît à côté de chaque étiquette. L
 docker compose exec odoo ls /usr/lib/python3/dist-packages/odoo/addons | head
 ```
 
+## La documentation d'API intégrée (nouveau dans Odoo 20)
+
+Ouvrir `http://localhost:8069/doc` : chaque modèle, ses champs et ses méthodes (`search_read`, `create`, `write`…), avec la route JSON correspondante (`/json/2/sale.order/search_read`). Le bouton **Run** exécute un appel d'essai ; il demande une **clé d'API** (Préférences de l'utilisateur → Sécurité du compte). On y reviendra dans la vidéo sur l'API externe.
+
+## Quand l'activer ?
+
+| Qui | Mode développeur |
+|---|---|
+| Développeur, administrateur | oui, pour enquêter et développer |
+| Utilisateurs au quotidien | non : les menus techniques les perdent |
+| Superutilisateur | seulement pour enquêter, jamais pour travailler |
+
 ## Chercher avant de coder : l'App Store
 
 Une fonctionnalité manque ? Chercher d'abord sur https://apps.odoo.com (filtrer **version 20.0** et **Community**). Vérifier la licence, les avis et la date de mise à jour avant d'installer un module tiers.
