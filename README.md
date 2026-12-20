@@ -44,26 +44,55 @@ Chaque vidéo a son étiquette Git : `git checkout video-05` affiche le code tel
 
 | N° | Vidéo | Guide | Code |
 |---|---|---|---|
+| **Partie 1** | **Les bases** | | |
 | 00 | Bienvenue : créer sa propre application dans Odoo 20 | — | — |
 | 01 | Comment fonctionne Odoo ? (3 minutes) | — | — |
 | 02 | Installer Odoo 20 avec Docker | [docs/02](docs/02-installer-odoo-docker.md) | `video-02` |
 | 03 | Ta première base : données de démonstration, applications, modules réutilisables | [docs/03](docs/03-premiere-base.md) | — |
 | 04 | Le mode développeur et le code source d'Odoo | [docs/04](docs/04-mode-developpeur-et-code-source.md) | — |
-| 05 | Ton premier module : manifeste et modèle | [docs/05](docs/05-premier-module.md) | `video-05` |
-| 06 | Afficher ton module : droits d'accès, vues et menu | — | — |
-| 07 | Modèles et champs, données de démonstration | — | — |
-| 08 | Relier ses données : Many2one et One2many | — | — |
-| 09 | Champs calculés : le budget restant | — | — |
-| 10 | Boutons et statuts | — | — |
-| 11 | Contraintes : bloquer les erreurs de saisie | — | — |
-| 12 | Recherche, filtres et regroupements | — | — |
-| 13 | Étendre Odoo sans le casser : l'héritage | — | — |
-| 14 | Rapport PDF avec QWeb | — | — |
-| 15 | Traduire son module (i18n) | — | — |
-| 16 | Bonus : lire une erreur Odoo sans paniquer | — | — |
-| 17 | Bonus : tests automatisés et Git | — | — |
-| 18 | Bonus : Odoo 17, 18, 20, ce qui a changé | — | — |
-| 19 | Bonus : l'IA au service du développeur Odoo | — | — |
+| **Partie 2** | **Premier module** | | |
+| 05 | Manifeste et premier modèle | [docs/05](docs/05-premier-module.md) | `video-05` |
+| 06 | Droits d'accès, vues liste et formulaire, menu | — | — |
+| 07 | Les types de champs | — | — |
+| **Partie 3** | **Le modèle de données** | | |
+| 08 | Relations : Many2one, One2many, Many2many | — | — |
+| 09 | Champs calculés, stockés, `onchange` | — | — |
+| 10 | Contraintes, valeurs par défaut, séquences | — | — |
+| **Partie 4** | **Étendre Odoo sans le casser** | | |
+| 11 | Héritage de modèles : `_inherit` | — | — |
+| 12 | Héritage de vues : XPath | — | — |
+| 13 | Le chatter : suivi, activités, messages | — | — |
+| **Partie 5** | **L'interface** | | |
+| 14 | Recherche, filtres et regroupements | — | — |
+| 15 | Kanban, calendrier, pivot et graphique | — | — |
+| 16 | Barre de statut, boutons intelligents, widgets, domaines et contexte | — | — |
+| **Partie 6** | **La logique métier** | | |
+| 17 | Boutons et statuts | — | — |
+| 18 | Assistants (wizards) | — | — |
+| 19 | Actions serveur et tâches planifiées | — | — |
+| **Partie 7** | **La sécurité** | | |
+| 20 | Groupes et règles d'enregistrement | — | — |
+| 21 | Multi-société | — | — |
+| **Partie 8** | **Les sorties** | | |
+| 22 | Rapport PDF avec QWeb | — | — |
+| 23 | Modèles d'email et fichiers de données | — | — |
+| **Partie 9** | **Le web** | | |
+| 24 | Contrôleurs HTTP et portail client | — | — |
+| 25 | L'API externe : JSON-RPC et XML-RPC | — | — |
+| **Partie 10** | **Le front-end** | | |
+| 26 | OWL : premier composant | — | — |
+| 27 | Widget de champ personnalisé, assets | — | — |
+| **Partie 11** | **Qualité et production** | | |
+| 28 | Lire une erreur et déboguer | — | — |
+| 29 | Tests automatisés | — | — |
+| 30 | Performance de l'ORM | — | — |
+| 31 | Traduire son module | — | — |
+| 32 | Mettre à jour un module : scripts de migration | — | — |
+| 33 | Git, déploiement et publication sur l'App Store | — | — |
+| **Bonus** | | | |
+| B1 | Installer Odoo 20 sans Docker | — | — |
+| B2 | Odoo 17, 18, 20 : ce qui a changé | — | — |
+| B3 | L'IA au service du développeur Odoo | — | — |
 
 ## Avant de développer
 
