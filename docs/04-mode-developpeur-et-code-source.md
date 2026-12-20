@@ -1,4 +1,4 @@
-# 03 · Le mode développeur et le code source d'Odoo
+# 04 · Le mode développeur et le code source d'Odoo
 
 Avant d'écrire du code, on apprend à **trouver** : le nom d'un champ, d'un modèle, d'une vue. Odoo donne tout, il suffit de savoir où regarder.
 

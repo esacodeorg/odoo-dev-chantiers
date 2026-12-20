@@ -1,6 +1,6 @@
-# 04-05 · Ton premier module
+# 05-06 · Ton premier module
 
-Objectif : un menu **Chantiers** avec une liste et une fiche, en cinq fichiers. Vidéo 04 : manifeste et modèle. Vidéo 05 : droits d'accès, vues et menu.
+Objectif : un menu **Chantiers** avec une liste et une fiche, en cinq fichiers. Vidéo 05 : manifeste et modèle. Vidéo 06 : droits d'accès, vues et menu.
 
 ```
 construction_site/

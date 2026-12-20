@@ -40,29 +40,30 @@ docker-compose.yml          Odoo 20 + PostgreSQL 17
 
 ## Vidéos
 
-Chaque vidéo a son étiquette Git : `git checkout video-04` affiche le code tel qu'à la fin de la vidéo 4.
+Chaque vidéo a son étiquette Git : `git checkout video-05` affiche le code tel qu'à la fin de la vidéo 5.
 
 | N° | Vidéo | Guide | Code |
 |---|---|---|---|
 | 00 | Bienvenue : créer sa propre application dans Odoo 20 | — | — |
 | 01 | Comment fonctionne Odoo ? (3 minutes) | — | — |
 | 02 | Installer Odoo 20 avec Docker | [docs/02](docs/02-installer-odoo-docker.md) | `video-02` |
-| 03 | Le mode développeur et le code source d'Odoo | [docs/03](docs/03-mode-developpeur-et-code-source.md) | — |
-| 04 | Ton premier module : manifeste et modèle | [docs/04](docs/04-premier-module.md) | `video-04` |
-| 05 | Afficher ton module : droits d'accès, vues et menu | — | — |
-| 06 | Modèles et champs, données de démonstration | — | — |
-| 07 | Relier ses données : Many2one et One2many | — | — |
-| 08 | Champs calculés : le budget restant | — | — |
-| 09 | Boutons et statuts | — | — |
-| 10 | Contraintes : bloquer les erreurs de saisie | — | — |
-| 11 | Recherche, filtres et regroupements | — | — |
-| 12 | Étendre Odoo sans le casser : l'héritage | — | — |
-| 13 | Rapport PDF avec QWeb | — | — |
-| 14 | Traduire son module (i18n) | — | — |
-| 15 | Bonus : lire une erreur Odoo sans paniquer | — | — |
-| 16 | Bonus : tests automatisés et Git | — | — |
-| 17 | Bonus : Odoo 17, 18, 20, ce qui a changé | — | — |
-| 18 | Bonus : l'IA au service du développeur Odoo | — | — |
+| 03 | Ta première base : données de démonstration, applications, modules réutilisables | [docs/03](docs/03-premiere-base.md) | — |
+| 04 | Le mode développeur et le code source d'Odoo | [docs/04](docs/04-mode-developpeur-et-code-source.md) | — |
+| 05 | Ton premier module : manifeste et modèle | [docs/05](docs/05-premier-module.md) | `video-05` |
+| 06 | Afficher ton module : droits d'accès, vues et menu | — | — |
+| 07 | Modèles et champs, données de démonstration | — | — |
+| 08 | Relier ses données : Many2one et One2many | — | — |
+| 09 | Champs calculés : le budget restant | — | — |
+| 10 | Boutons et statuts | — | — |
+| 11 | Contraintes : bloquer les erreurs de saisie | — | — |
+| 12 | Recherche, filtres et regroupements | — | — |
+| 13 | Étendre Odoo sans le casser : l'héritage | — | — |
+| 14 | Rapport PDF avec QWeb | — | — |
+| 15 | Traduire son module (i18n) | — | — |
+| 16 | Bonus : lire une erreur Odoo sans paniquer | — | — |
+| 17 | Bonus : tests automatisés et Git | — | — |
+| 18 | Bonus : Odoo 17, 18, 20, ce qui a changé | — | — |
+| 19 | Bonus : l'IA au service du développeur Odoo | — | — |
 
 ## Avant de développer
 
