@@ -50,7 +50,7 @@ Manifeste : `'data': ['security/ir.access.csv', 'views/construction_site_views.x
 ## 4. Appliquer, pas à pas
 
 - Python modifié : Odoo redémarre seul (`dev_mode = reload` dans `odoo.conf`).
-- XML et CSV : il faut **mettre à niveau** le module.
+- Nouveau champ (nouvelle colonne), XML et CSV : appliqués à la base par la **mise à niveau** du module.
 
 1. **Mode développeur** : menu → Paramètres → tout en bas, *Outils développeur* → **Activer le mode développeur**. Une icône d'insecte apparaît, l'adresse contient `?debug=1`.
 2. **Mettre à niveau** : menu → Apps → rechercher `construction` → ⋮ sur la carte → **Mettre à niveau**. Pour un module tout juste copié dans `addons`, utiliser d'abord **Mettre à jour la liste des Apps** (mode développeur).

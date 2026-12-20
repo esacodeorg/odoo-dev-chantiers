@@ -53,7 +53,7 @@ Chaque vidéo a son étiquette Git : `git checkout video-05` affiche le code tel
 | **Partie 2** | **Premier module** | | |
 | 05 | Manifeste et premier modèle | [docs/05](docs/05-premier-module.md) | `video-05` |
 | 06 | Droits d'accès, vues liste et formulaire (onglets, `required` / `readonly` / `invisible`), menu | [docs/06](docs/06-droits-vues-menu.md) | `video-06` |
-| 07 | Les types de champs, champs liés (`related`) | — | — |
+| 07 | Les types de champs, champs liés (`related`) | [docs/07](docs/07-types-de-champs.md) | `video-07` |
 | **Partie 3** | **Le modèle de données** | | |
 | 08 | Relations : Many2one, One2many, Many2many ; suppression en cascade, restreinte ou vidée (`ondelete`) | — | — |
 | 09 | Champs calculés et stockés, `onchange`, nom affiché (`display_name`, `_rec_name`) | — | — |
