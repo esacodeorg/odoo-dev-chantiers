@@ -26,16 +26,28 @@
                     <field name="state" widget="statusbar" options="{'clickable': '1'}"/>
                 </header>
                 <sheet>
+                    <div class="alert alert-success" role="status" invisible="state != 'done'">
+                        Chantier terminé : le budget est figé.
+                    </div>
                     <group>
                         <group>
                             <field name="name"/>
-                            <field name="customer"/>
+                            <field name="customer" required="state != 'todo'"/>
                         </group>
                         <group>
                             <field name="start_date"/>
-                            <field name="budget"/>
                         </group>
                     </group>
+                    <notebook>
+                        <page string="Budget" name="budget">
+                            <group>
+                                <field name="budget" readonly="state == 'done'"/>
+                            </group>
+                        </page>
+                        <page string="Description" name="description">
+                            <field name="description" placeholder="Travaux prévus, accès, remarques..."/>
+                        </page>
+                    </notebook>
                 </sheet>
             </form>
         </field>
@@ -49,7 +61,8 @@
     </record>
 
     <!-- 4. Menus : l'application, puis l'entrée qui lance l'action -->
-    <menuitem id="construction_site_menu_root" name="Chantiers"/>
+    <menuitem id="construction_site_menu_root" name="Chantiers"
+              web_icon="construction_site,static/description/icon.png"/>
     <menuitem id="construction_site_menu_sites" name="Chantiers"
               parent="construction_site_menu_root" action="construction_site_action"/>
 

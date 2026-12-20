@@ -18,3 +18,4 @@ class ConstructionSite(models.Model):
         string='État',
         default='todo',
     )
+    description = fields.Text(string='Description')
