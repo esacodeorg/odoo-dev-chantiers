@@ -36,6 +36,6 @@ Pas encore de menu à la fin de la vidéo 05 : c'est normal, les vues et les dro
 
 ## Pièges Odoo 20
 
-- `version` du manifeste : doit commencer par `20.0` (`20.0.1.0.0`), sinon le module est ignoré **sans message d'erreur**.
+- `version` du manifeste : la convention est `20.0.` + la version du module (`20.0.1.0.0`). Une version courte (`1.0`) est complétée par Odoo, mais une version d'une autre série (`19.0.1.0.0`, module repris d'Odoo 19) rend le module **non installable**, avec un simple avertissement dans le journal (`docker compose logs odoo`).
 - Droits d'accès : `security/ir.access.csv` (le fichier `ir.model.access.csv` des versions précédentes n'existe plus).
 - Vue liste : `<list>` (et non `<tree>`, avant la 18).
