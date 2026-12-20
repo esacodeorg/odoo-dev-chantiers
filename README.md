@@ -52,24 +52,24 @@ Chaque vidéo a son étiquette Git : `git checkout video-05` affiche le code tel
 | 04 | Le mode développeur et le code source d'Odoo | [docs/04](docs/04-mode-developpeur-et-code-source.md) | — |
 | **Partie 2** | **Premier module** | | |
 | 05 | Manifeste et premier modèle | [docs/05](docs/05-premier-module.md) | `video-05` |
-| 06 | Droits d'accès, vues liste et formulaire, menu | — | — |
-| 07 | Les types de champs | — | — |
+| 06 | Droits d'accès, vues liste et formulaire (onglets, `required` / `readonly` / `invisible`), menu | — | — |
+| 07 | Les types de champs, champs liés (`related`) | — | — |
 | **Partie 3** | **Le modèle de données** | | |
-| 08 | Relations : Many2one, One2many, Many2many | — | — |
-| 09 | Champs calculés, stockés, `onchange` | — | — |
-| 10 | Contraintes, valeurs par défaut, séquences | — | — |
+| 08 | Relations : Many2one, One2many, Many2many ; suppression en cascade, restreinte ou vidée (`ondelete`) | — | — |
+| 09 | Champs calculés et stockés, `onchange`, nom affiché (`display_name`, `_rec_name`) | — | — |
+| 10 | Contraintes, messages d'erreur (`UserError`, `ValidationError`), valeurs par défaut, séquences | — | — |
 | **Partie 4** | **Étendre Odoo sans le casser** | | |
-| 11 | Héritage de modèles : `_inherit` | — | — |
+| 11 | Héritage de modèles : `_inherit`, surcharger `create`, `write`, `unlink` | — | — |
 | 12 | Héritage de vues : XPath | — | — |
 | 13 | Le chatter : suivi, activités, messages | — | — |
 | **Partie 5** | **L'interface** | | |
-| 14 | Recherche, filtres et regroupements | — | — |
+| 14 | Recherche, filtres, regroupements, panneau de recherche, recherche sur plusieurs champs | — | — |
 | 15 | Kanban, calendrier, pivot et graphique | — | — |
 | 16 | Barre de statut, boutons intelligents, widgets, domaines et contexte | — | — |
 | **Partie 6** | **La logique métier** | | |
 | 17 | Boutons et statuts | — | — |
 | 18 | Assistants (wizards) | — | — |
-| 19 | Actions serveur et tâches planifiées | — | — |
+| 19 | Actions serveur, automatisations et webhooks, tâches planifiées | — | — |
 | **Partie 7** | **La sécurité** | | |
 | 20 | Groupes et règles d'enregistrement | — | — |
 | 21 | Multi-société | — | — |
@@ -78,7 +78,7 @@ Chaque vidéo a son étiquette Git : `git checkout video-05` affiche le code tel
 | 23 | Modèles d'email et fichiers de données | — | — |
 | **Partie 9** | **Le web** | | |
 | 24 | Contrôleurs HTTP et portail client | — | — |
-| 25 | L'API externe : JSON-RPC et XML-RPC | — | — |
+| 25 | L'API externe : lire, créer, modifier, supprimer depuis une autre application (JSON-RPC, XML-RPC, documentation d'API intégrée) | — | — |
 | **Partie 10** | **Le front-end** | | |
 | 26 | OWL : premier composant | — | — |
 | 27 | Widget de champ personnalisé, assets | — | — |
