@@ -1,6 +1,6 @@
 {
     'name': 'Gestion des chantiers',
-    'version': '20.0.1.2.0',
+    'version': '20.0.1.3.0',
     'summary': 'Suivre ses chantiers',
     'author': 'esacode',
     'license': 'LGPL-3',

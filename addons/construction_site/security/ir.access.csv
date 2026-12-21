@@ -1,2 +1,4 @@
 id,name,model_id,group_id/id,operation,domain
 access_construction_site_user,Chantier : utilisateur interne,construction.site,base.group_user,crud,
+access_construction_site_task_user,Tâche de chantier : utilisateur interne,construction.site.task,base.group_user,crud,
+access_construction_site_tag_user,Étiquette de chantier : utilisateur interne,construction.site.tag,base.group_user,crud,

@@ -55,7 +55,7 @@ Chaque vidéo a son étiquette Git : `git checkout video-05` affiche le code tel
 | 06 | Droits d'accès, vues liste et formulaire (onglets, `required` / `readonly` / `invisible`), menu | [docs/06](docs/06-droits-vues-menu.md) | `video-06` |
 | 07 | Les types de champs, champs liés (`related`) | [docs/07](docs/07-types-de-champs.md) | `video-07` |
 | **Partie 3** | **Le modèle de données** | | |
-| 08 | Relations : Many2one, One2many, Many2many ; suppression en cascade, restreinte ou vidée (`ondelete`) | — | — |
+| 08 | Relations : Many2one, One2many, Many2many ; suppression en cascade, restreinte ou vidée (`ondelete`) | [docs/08](docs/08-relations.md) | `video-08` |
 | 09 | Champs calculés et stockés, `onchange`, nom affiché (`display_name`, `_rec_name`) | — | — |
 | 10 | Contraintes, messages d'erreur (`UserError`, `ValidationError`), valeurs par défaut, séquences | — | — |
 | **Partie 4** | **Étendre Odoo sans le casser** | | |

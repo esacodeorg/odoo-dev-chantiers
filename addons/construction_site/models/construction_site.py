@@ -6,7 +6,8 @@ class ConstructionSite(models.Model):
     _description = 'Chantier'
 
     name = fields.Char(string='Nom du chantier', required=True)
-    customer = fields.Char(string='Client')
+    # Vidéo 08 : le client est un contact (Many2one vers res.partner)
+    partner_id = fields.Many2one('res.partner', string='Client')
     start_date = fields.Date(string='Date de début', default=fields.Date.today)
     state = fields.Selection(
         [
@@ -29,3 +30,7 @@ class ConstructionSite(models.Model):
     company_id = fields.Many2one('res.company', string='Société', default=lambda self: self.env.company)
     currency_id = fields.Many2one(related='company_id.currency_id', string='Devise')
     budget = fields.Monetary(string='Budget', currency_field='currency_id')
+
+    # Vidéo 08 : les tâches (One2many) et les étiquettes (Many2many)
+    task_ids = fields.One2many('construction.site.task', 'site_id', string='Tâches')
+    tag_ids = fields.Many2many('construction.site.tag', string='Étiquettes')
