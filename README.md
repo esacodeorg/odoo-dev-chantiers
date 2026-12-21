@@ -61,7 +61,7 @@ Chaque vidéo a son étiquette Git : `git checkout video-05` affiche le code tel
 | 11 | Contraintes (`models.Constraint`, `@api.constrains`), messages d'erreur (`UserError`, `ValidationError`, `@api.ondelete`), valeurs par défaut, séquences | [docs/11](docs/11-contraintes-sequences.md) | `video-11` |
 | **Partie 4** | **Étendre Odoo sans le casser** | | |
 | 12 | Héritage de modèles : `_inherit`, le piège du démarrage (mise à niveau en ligne de commande), surcharger `create` et `write` | [docs/12](docs/12-heritage-modeles.md) | `video-12` |
-| 13 | Héritage de vues : XPath | — | — |
+| 13 | Héritage de vues : bouton intelligent, onglet, colonne, attributs, sous-liste, vues héritées et xpath introuvable | [docs/13](docs/13-heritage-vues.md) | `video-13` |
 | 14 | Le chatter : suivi, activités, messages | — | — |
 | **Partie 5** | **L'interface** | | |
 | 15 | Recherche, filtres, regroupements, panneau de recherche, recherche sur plusieurs champs | — | — |

@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0-20261215\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 22:33+0000\n"
-"PO-Revision-Date: 2026-12-21 22:33+0000\n"
+"POT-Creation-Date: 2026-12-21 23:57+0000\n"
+"PO-Revision-Date: 2026-12-21 23:57+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: fr\n"
@@ -64,10 +64,12 @@ msgid "Construction Site Task"
 msgstr "Tâche de chantier"
 
 #. module: construction_site
+#: model:ir.actions.act_window,name:construction_site.action_partner_construction_sites
 #: model:ir.actions.act_window,name:construction_site.construction_site_action
 #: model:ir.model.fields,field_description:construction_site.field_res_partner__site_ids
 #: model:ir.model.fields,field_description:construction_site.field_res_users__site_ids
 #: model:ir.module.module,shortdesc:base.module_construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.view_partner_form_construction
 msgid "Construction Sites"
 msgstr "Chantiers"
 
@@ -205,6 +207,7 @@ msgstr "Chantier terminé : le budget est verrouillé."
 
 #. module: construction_site
 #: model:ir.ui.menu,name:construction_site.construction_site_menu_sites
+#: model_terms:ir.ui.view,arch_db:construction_site.view_partner_form_construction
 msgid "Sites"
 msgstr "Chantiers"
 
