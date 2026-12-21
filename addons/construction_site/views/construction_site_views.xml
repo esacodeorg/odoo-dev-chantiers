@@ -13,6 +13,7 @@
                 <field name="start_date"/>
                 <field name="surface"/>
                 <field name="budget" sum="Total" width="190px"/>
+                <field name="progress" widget="progressbar"/>
                 <field name="currency_id" column_invisible="True"/>
                 <field name="state"/>
             </list>
@@ -38,6 +39,8 @@
                             <field name="name"/>
                             <field name="partner_id" required="state != 'todo'"/>
                             <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                            <field name="task_count"/>
+                            <field name="progress" widget="progressbar"/>
                         </group>
                         <group>
                             <field name="start_date"/>

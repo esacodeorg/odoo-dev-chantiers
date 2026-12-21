@@ -57,7 +57,7 @@ Chaque vidéo a son étiquette Git : `git checkout video-05` affiche le code tel
 | **Partie 3** | **Le modèle de données** | | |
 | 08 | Relations : Many2one, One2many, Many2many ; suppression en cascade, restreinte ou vidée (`ondelete`) | [docs/08](docs/08-relations.md) | `video-08` |
 | 09 | Traduire son module : le fichier `.pot`, puis `fr.po` | [docs/09](docs/09-traduction.md) | `video-09` |
-| 10 | Champs calculés et stockés, `onchange`, nom affiché (`display_name`, `_rec_name`) | — | — |
+| 10 | Champs calculés et stockés (`compute`, `@api.depends`, `store`), `onchange`, nom affiché (`display_name`) | [docs/10](docs/10-champs-calcules.md) | `video-10` |
 | 11 | Contraintes, messages d'erreur (`UserError`, `ValidationError`), valeurs par défaut, séquences | — | — |
 | **Partie 4** | **Étendre Odoo sans le casser** | | |
 | 12 | Héritage de modèles : `_inherit`, surcharger `create`, `write`, `unlink` | — | — |

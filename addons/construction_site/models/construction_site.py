@@ -1,4 +1,4 @@
-from odoo import fields, models
+from odoo import api, fields, models
 
 
 class ConstructionSite(models.Model):
@@ -34,3 +34,31 @@ class ConstructionSite(models.Model):
     # Vidéo 08 : les tâches (One2many) et les étiquettes (Many2many)
     task_ids = fields.One2many('construction.site.task', 'site_id', string='Tasks')
     tag_ids = fields.Many2many('construction.site.tag', string='Tags')
+
+    # Vidéo 10 : champs calculés (progress est stocké pour pouvoir trier)
+    task_count = fields.Integer(string='Task Count', compute='_compute_progress')
+    progress = fields.Float(string='Progress', compute='_compute_progress', store=True)
+
+    @api.depends('task_ids.is_done')
+    def _compute_progress(self):
+        for site in self:
+            done = len(site.task_ids.filtered('is_done'))
+            site.task_count = len(site.task_ids)
+            site.progress = 100 * done / site.task_count if site.task_count else 0
+
+    # Vidéo 10 : avertissement pendant la saisie
+    @api.onchange('start_date')
+    def _onchange_start_date(self):
+        if self.start_date and self.start_date < fields.Date.today():
+            return {
+                'warning': {
+                    'title': self.env._("Start date in the past"),
+                    'message': self.env._("This site starts before today. Check the date."),
+                }
+            }
+
+    # Vidéo 10 : nom affiché, « Villa Cocody (Mme Kouassi) »
+    @api.depends('name', 'partner_id.name')
+    def _compute_display_name(self):
+        for site in self:
+            site.display_name = f"{site.name} ({site.partner_id.name})" if site.partner_id else site.name

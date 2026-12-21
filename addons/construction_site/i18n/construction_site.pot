@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0-20261215\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 18:48+0000\n"
-"PO-Revision-Date: 2026-12-21 18:48+0000\n"
+"POT-Creation-Date: 2026-12-21 20:30+0000\n"
+"PO-Revision-Date: 2026-12-21 20:30+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -152,6 +152,11 @@ msgid "Planned work, access, notes..."
 msgstr ""
 
 #. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_construction_site__progress
+msgid "Progress"
+msgstr ""
+
+#. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_construction_site__is_public
 msgid "Public Contract"
 msgstr ""
@@ -182,6 +187,12 @@ msgid "Start Date"
 msgstr ""
 
 #. module: construction_site
+#. odoo-python
+#: code:addons/construction_site/models/construction_site.py:0
+msgid "Start date in the past"
+msgstr ""
+
+#. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_construction_site__state
 msgid "Status"
 msgstr ""
@@ -197,9 +208,20 @@ msgid "Task"
 msgstr ""
 
 #. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_construction_site__task_count
+msgid "Task Count"
+msgstr ""
+
+#. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_construction_site__task_ids
 #: model_terms:ir.ui.view,arch_db:construction_site.construction_site_view_form
 msgid "Tasks"
+msgstr ""
+
+#. module: construction_site
+#. odoo-python
+#: code:addons/construction_site/models/construction_site.py:0
+msgid "This site starts before today. Check the date."
 msgstr ""
 
 #. module: construction_site
