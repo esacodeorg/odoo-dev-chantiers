@@ -61,4 +61,11 @@ En ligne de commande : `docker compose exec odoo odoo -d chantiers -u constructi
 
 ## Si le XML contient une erreur
 
-La mise à niveau est annulée et la base reste intacte. **Voir les détails techniques** donne la balise et la ligne, par exemple `Opening and ending tag mismatch: list line 9 and lst, line 15`. Corriger, puis relancer la mise à niveau.
+La mise à niveau est annulée et la base reste intacte. Dans la fenêtre « Oups ! », cliquer sur **Voir les détails techniques** puis descendre **tout en bas** : les dernières lignes donnent le fichier, la ligne et le message.
+
+```
+File "/mnt/extra-addons/construction_site/views/construction_site_views.xml", line 42
+lxml.etree.XMLSyntaxError: Opening and ending tag mismatch: field line 41 and group, line 42, column 33
+```
+
+Lecture : la balise `field` ouverte ligne 41 n'est jamais fermée, Odoo s'en aperçoit ligne 42 en tombant sur `</group>`. Une balise se ferme toujours, soit avec `/>`, soit avec sa balise fermante. Corriger, enregistrer, puis relancer la mise à niveau.
