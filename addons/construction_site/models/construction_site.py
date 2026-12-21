@@ -7,11 +7,8 @@ class ConstructionSite(models.Model):
     _description = 'Construction Site'
 
     name = fields.Char(string='Site Name', required=True)
-    # Vidéo 11 : référence automatique (séquence définie dans data/)
-    reference = fields.Char(
-        string='Reference', copy=False, readonly=True,
-        default=lambda self: self.env['ir.sequence'].next_by_code('construction.site'),
-    )
+    # Vidéo 11 : référence automatique (séquence dans data/), tirée dans create depuis la vidéo 12
+    reference = fields.Char(string='Reference', copy=False, readonly=True)
     # Vidéo 08 : le client est un contact (Many2one vers res.partner)
     partner_id = fields.Many2one('res.partner', string='Customer')
     start_date = fields.Date(string='Start Date', default=fields.Date.today)
@@ -42,15 +39,21 @@ class ConstructionSite(models.Model):
     tag_ids = fields.Many2many('construction.site.tag', string='Tags')
 
     # Vidéo 10 : champs calculés (progress est stocké pour pouvoir trier)
-    task_count = fields.Integer(string='Task Count', compute='_compute_progress')
+    # Vidéo 12 : une méthode par champ (Odoo déconseille de mélanger stocké et non stocké)
+    task_count = fields.Integer(string='Task Count', compute='_compute_task_count')
     progress = fields.Float(string='Progress', compute='_compute_progress', store=True)
+
+    @api.depends('task_ids')
+    def _compute_task_count(self):
+        for site in self:
+            site.task_count = len(site.task_ids)
 
     @api.depends('task_ids.is_done')
     def _compute_progress(self):
         for site in self:
             done = len(site.task_ids.filtered('is_done'))
-            site.task_count = len(site.task_ids)
-            site.progress = 100 * done / site.task_count if site.task_count else 0
+            total = len(site.task_ids)
+            site.progress = 100 * done / total if total else 0
 
     # Vidéo 10 : avertissement pendant la saisie
     @api.onchange('start_date')
@@ -87,3 +90,16 @@ class ConstructionSite(models.Model):
         for site in self:
             if site.state != 'todo':
                 raise UserError(self.env._("You cannot delete a site that has already started."))
+
+    # Vidéo 12 : surcharger create et write
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if not vals.get('reference'):
+                vals['reference'] = self.env['ir.sequence'].next_by_code('construction.site')
+        return super().create(vals_list)
+
+    def write(self, vals):
+        if 'partner_id' in vals and any(site.state == 'done' for site in self):
+            raise UserError(self.env._("You cannot change the customer of a finished site."))
+        return super().write(vals)

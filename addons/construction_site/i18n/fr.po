@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0-20261215\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 21:13+0000\n"
-"PO-Revision-Date: 2026-12-21 21:13+0000\n"
+"POT-Creation-Date: 2026-12-21 22:33+0000\n"
+"PO-Revision-Date: 2026-12-21 22:33+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: fr\n"
@@ -65,9 +65,16 @@ msgstr "Tâche de chantier"
 
 #. module: construction_site
 #: model:ir.actions.act_window,name:construction_site.construction_site_action
+#: model:ir.model.fields,field_description:construction_site.field_res_partner__site_ids
+#: model:ir.model.fields,field_description:construction_site.field_res_users__site_ids
 #: model:ir.module.module,shortdesc:base.module_construction_site
 msgid "Construction Sites"
 msgstr "Chantiers"
+
+#. module: construction_site
+#: model:ir.model,name:construction_site.model_res_partner
+msgid "Contact"
+msgstr "Contact"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_construction_site__create_uid
@@ -103,6 +110,7 @@ msgstr "Description"
 #: model:ir.model.fields,field_description:construction_site.field_construction_site__display_name
 #: model:ir.model.fields,field_description:construction_site.field_construction_site_tag__display_name
 #: model:ir.model.fields,field_description:construction_site.field_construction_site_task__display_name
+#: model:ir.model.fields,field_description:construction_site.field_res_partner__display_name
 msgid "Display Name"
 msgstr "Nom d'affichage"
 
@@ -116,6 +124,7 @@ msgstr "Terminé"
 #: model:ir.model.fields,field_description:construction_site.field_construction_site__id
 #: model:ir.model.fields,field_description:construction_site.field_construction_site_tag__id
 #: model:ir.model.fields,field_description:construction_site.field_construction_site_task__id
+#: model:ir.model.fields,field_description:construction_site.field_res_partner__id
 msgid "ID"
 msgstr "ID"
 
@@ -177,6 +186,12 @@ msgstr "Référence"
 #: model:ir.model.fields,field_description:construction_site.field_construction_site_task__site_id
 msgid "Site"
 msgstr "Chantier"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_res_partner__site_count
+#: model:ir.model.fields,field_description:construction_site.field_res_users__site_count
+msgid "Site Count"
+msgstr "Nombre de chantiers"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_construction_site__name
@@ -255,6 +270,12 @@ msgstr "Total"
 #: model:ir.module.module,summary:base.module_construction_site
 msgid "Track your construction sites"
 msgstr "Suivre ses chantiers"
+
+#. module: construction_site
+#. odoo-python
+#: code:addons/construction_site/models/construction_site.py:0
+msgid "You cannot change the customer of a finished site."
+msgstr "Impossible de changer le client d'un chantier terminé."
 
 #. module: construction_site
 #. odoo-python

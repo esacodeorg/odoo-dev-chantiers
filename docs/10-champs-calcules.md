@@ -23,6 +23,7 @@ def _compute_progress(self):
 - `compute` : le nom de la méthode qui calcule. Une méthode peut calculer plusieurs champs.
 - `@api.depends` : quand recalculer. Ici, à chaque tâche ajoutée, supprimée ou cochée, même avant d'enregistrer.
 - Toujours boucler sur `self` : dans une liste, Odoo calcule plusieurs enregistrements d'un coup.
+- Correction à l'étape 12 : `progress` étant stocké (10-2), il ne doit plus partager sa méthode avec `task_count` (non stocké). Voir [docs/12](12-heritage-modeles.md).
 - Un champ calculé est en lecture seule.
 - Vue : `<field name="progress" widget="progressbar"/>`.
 

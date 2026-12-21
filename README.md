@@ -60,7 +60,7 @@ Chaque vidéo a son étiquette Git : `git checkout video-05` affiche le code tel
 | 10 | Champs calculés et stockés (`compute`, `@api.depends`, `store`), `onchange`, nom affiché (`display_name`) | [docs/10](docs/10-champs-calcules.md) | `video-10` |
 | 11 | Contraintes (`models.Constraint`, `@api.constrains`), messages d'erreur (`UserError`, `ValidationError`, `@api.ondelete`), valeurs par défaut, séquences | [docs/11](docs/11-contraintes-sequences.md) | `video-11` |
 | **Partie 4** | **Étendre Odoo sans le casser** | | |
-| 12 | Héritage de modèles : `_inherit`, surcharger `create`, `write`, `unlink` | — | — |
+| 12 | Héritage de modèles : `_inherit`, le piège du démarrage (mise à niveau en ligne de commande), surcharger `create` et `write` | [docs/12](docs/12-heritage-modeles.md) | `video-12` |
 | 13 | Héritage de vues : XPath | — | — |
 | 14 | Le chatter : suivi, activités, messages | — | — |
 | **Partie 5** | **L'interface** | | |
