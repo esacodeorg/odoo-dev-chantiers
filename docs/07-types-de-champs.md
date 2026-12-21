@@ -41,6 +41,10 @@ budget = fields.Monetary(string='Budget', currency_field='currency_id')
 
 Nouveaux champs = nouvelles colonnes : Apps → `construction` → ⋮ → **Mettre à niveau** (ou `docker compose exec odoo odoo -d chantiers -u construction_site --stop-after-init`). Version `20.0.1.2.0`.
 
+## Les chantiers existants passent en dollars ?
+
+Les chantiers créés avant le champ `company_id` reçoivent, à la mise à niveau, la première société de la base (souvent `YourCompany`, en USD) : leur budget s'affiche alors en dollars. Sur chaque fiche, choisir la bonne société dans **Company** : la devise suit aussitôt. Les nouveaux chantiers prennent directement la société de l'utilisateur.
+
 ## Changer le type d'un champ existant
 
 `budget` passe de `Float` (colonne `double precision`) à `Monetary` (colonne `numeric`) : à la mise à niveau, Odoo convertit la colonne et garde les valeurs. Sur une vraie base, changer un type n'est jamais anodin : sauvegarde, puis essai sur une copie.
