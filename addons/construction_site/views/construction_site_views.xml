@@ -7,6 +7,7 @@
         <field name="model">construction.site</field>
         <field name="arch" type="xml">
             <list decoration-success="state == 'done'">
+                <field name="reference"/>
                 <field name="name"/>
                 <field name="partner_id"/>
                 <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
@@ -37,6 +38,7 @@
                     <group>
                         <group>
                             <field name="name"/>
+                            <field name="reference" force_save="1"/>
                             <field name="partner_id" required="state != 'todo'"/>
                             <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
                             <field name="task_count"/>

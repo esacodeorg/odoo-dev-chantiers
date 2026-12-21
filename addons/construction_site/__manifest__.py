@@ -1,6 +1,6 @@
 {
     'name': 'Construction Sites',
-    'version': '20.0.1.5.0',
+    'version': '20.0.1.6.0',
     'summary': 'Track your construction sites',
     'author': 'esacode',
     'license': 'LGPL-3',
@@ -8,6 +8,7 @@
     'depends': ['base'],
     'data': [
         'security/ir.access.csv',
+        'data/construction_site_sequence.xml',
         'views/construction_site_views.xml',
     ],
     'application': True,

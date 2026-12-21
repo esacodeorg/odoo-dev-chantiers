@@ -6,14 +6,20 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0-20261215\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 20:30+0000\n"
-"PO-Revision-Date: 2026-12-21 20:30+0000\n"
+"POT-Creation-Date: 2026-12-21 21:13+0000\n"
+"PO-Revision-Date: 2026-12-21 21:13+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: construction_site
+#. odoo-python
+#: code:addons/construction_site/models/construction_site.py:0
+msgid "All tasks must be done before closing the site."
+msgstr ""
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_construction_site__surface
@@ -162,6 +168,11 @@ msgid "Public Contract"
 msgstr ""
 
 #. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_construction_site__reference
+msgid "Reference"
+msgstr ""
+
+#. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_construction_site_task__site_id
 msgid "Site"
 msgstr ""
@@ -219,6 +230,11 @@ msgid "Tasks"
 msgstr ""
 
 #. module: construction_site
+#: model:ir.model.constraint,message:construction_site.constraint_construction_site_check_budget_positive
+msgid "The budget cannot be negative."
+msgstr ""
+
+#. module: construction_site
 #. odoo-python
 #: code:addons/construction_site/models/construction_site.py:0
 msgid "This site starts before today. Check the date."
@@ -237,4 +253,10 @@ msgstr ""
 #. module: construction_site
 #: model:ir.module.module,summary:base.module_construction_site
 msgid "Track your construction sites"
+msgstr ""
+
+#. module: construction_site
+#. odoo-python
+#: code:addons/construction_site/models/construction_site.py:0
+msgid "You cannot delete a site that has already started."
 msgstr ""

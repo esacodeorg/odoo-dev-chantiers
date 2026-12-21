@@ -1,4 +1,5 @@
 from odoo import api, fields, models
+from odoo.exceptions import UserError, ValidationError
 
 
 class ConstructionSite(models.Model):
@@ -6,6 +7,11 @@ class ConstructionSite(models.Model):
     _description = 'Construction Site'
 
     name = fields.Char(string='Site Name', required=True)
+    # Vidéo 11 : référence automatique (séquence définie dans data/)
+    reference = fields.Char(
+        string='Reference', copy=False, readonly=True,
+        default=lambda self: self.env['ir.sequence'].next_by_code('construction.site'),
+    )
     # Vidéo 08 : le client est un contact (Many2one vers res.partner)
     partner_id = fields.Many2one('res.partner', string='Customer')
     start_date = fields.Date(string='Start Date', default=fields.Date.today)
@@ -62,3 +68,22 @@ class ConstructionSite(models.Model):
     def _compute_display_name(self):
         for site in self:
             site.display_name = f"{site.name} ({site.partner_id.name})" if site.partner_id else site.name
+
+    # Vidéo 11 : contraintes
+    _check_budget_positive = models.Constraint(
+        'CHECK(budget >= 0)',
+        "The budget cannot be negative.",
+    )
+
+    @api.constrains('state', 'task_ids')
+    def _check_tasks_done(self):
+        for site in self:
+            if site.state == 'done' and site.task_ids.filtered(lambda task: not task.is_done):
+                raise ValidationError(self.env._("All tasks must be done before closing the site."))
+
+    # Vidéo 11 : un chantier démarré ne peut pas être supprimé
+    @api.ondelete(at_uninstall=False)
+    def _unlink_except_started(self):
+        for site in self:
+            if site.state != 'todo':
+                raise UserError(self.env._("You cannot delete a site that has already started."))
