@@ -56,37 +56,37 @@ Chaque vidéo a son étiquette Git : `git checkout video-05` affiche le code tel
 | 07 | Les types de champs, champs liés (`related`) | [docs/07](docs/07-types-de-champs.md) | `video-07` |
 | **Partie 3** | **Le modèle de données** | | |
 | 08 | Relations : Many2one, One2many, Many2many ; suppression en cascade, restreinte ou vidée (`ondelete`) | [docs/08](docs/08-relations.md) | `video-08` |
-| 09 | Champs calculés et stockés, `onchange`, nom affiché (`display_name`, `_rec_name`) | — | — |
-| 10 | Contraintes, messages d'erreur (`UserError`, `ValidationError`), valeurs par défaut, séquences | — | — |
+| 09 | Traduire son module : le fichier `.pot`, puis `fr.po` | [docs/09](docs/09-traduction.md) | `video-09` |
+| 10 | Champs calculés et stockés, `onchange`, nom affiché (`display_name`, `_rec_name`) | — | — |
+| 11 | Contraintes, messages d'erreur (`UserError`, `ValidationError`), valeurs par défaut, séquences | — | — |
 | **Partie 4** | **Étendre Odoo sans le casser** | | |
-| 11 | Héritage de modèles : `_inherit`, surcharger `create`, `write`, `unlink` | — | — |
-| 12 | Héritage de vues : XPath | — | — |
-| 13 | Le chatter : suivi, activités, messages | — | — |
+| 12 | Héritage de modèles : `_inherit`, surcharger `create`, `write`, `unlink` | — | — |
+| 13 | Héritage de vues : XPath | — | — |
+| 14 | Le chatter : suivi, activités, messages | — | — |
 | **Partie 5** | **L'interface** | | |
-| 14 | Recherche, filtres, regroupements, panneau de recherche, recherche sur plusieurs champs | — | — |
-| 15 | Kanban, calendrier, pivot et graphique | — | — |
-| 16 | Barre de statut, boutons intelligents, widgets, domaines et contexte | — | — |
+| 15 | Recherche, filtres, regroupements, panneau de recherche, recherche sur plusieurs champs | — | — |
+| 16 | Kanban, calendrier, pivot et graphique | — | — |
+| 17 | Barre de statut, boutons intelligents, widgets, domaines et contexte | — | — |
 | **Partie 6** | **La logique métier** | | |
-| 17 | Boutons et statuts | — | — |
-| 18 | Assistants (wizards) | — | — |
-| 19 | Actions serveur, automatisations et webhooks, tâches planifiées | — | — |
+| 18 | Boutons et statuts | — | — |
+| 19 | Assistants (wizards) | — | — |
+| 20 | Actions serveur, automatisations et webhooks, tâches planifiées | — | — |
 | **Partie 7** | **La sécurité** | | |
-| 20 | Groupes et règles d'enregistrement | — | — |
-| 21 | Multi-société | — | — |
+| 21 | Groupes et règles d'enregistrement | — | — |
+| 22 | Multi-société | — | — |
 | **Partie 8** | **Les sorties** | | |
-| 22 | Rapport PDF avec QWeb | — | — |
-| 23 | Modèles d'email et fichiers de données | — | — |
+| 23 | Rapport PDF avec QWeb | — | — |
+| 24 | Modèles d'email et fichiers de données | — | — |
 | **Partie 9** | **Le web** | | |
-| 24 | Contrôleurs HTTP et portail client | — | — |
-| 25 | L'API externe : lire, créer, modifier, supprimer depuis une autre application (JSON-RPC, XML-RPC, documentation d'API intégrée) | — | — |
+| 25 | Contrôleurs HTTP et portail client | — | — |
+| 26 | L'API externe : lire, créer, modifier, supprimer depuis une autre application (JSON-RPC, XML-RPC, documentation d'API intégrée) | — | — |
 | **Partie 10** | **Le front-end** | | |
-| 26 | OWL : premier composant | — | — |
-| 27 | Widget de champ personnalisé, assets | — | — |
+| 27 | OWL : premier composant | — | — |
+| 28 | Widget de champ personnalisé, assets | — | — |
 | **Partie 11** | **Qualité et production** | | |
-| 28 | Lire une erreur et déboguer | — | — |
-| 29 | Tests automatisés | — | — |
-| 30 | Performance de l'ORM | — | — |
-| 31 | Traduire son module | — | — |
+| 29 | Lire une erreur et déboguer | — | — |
+| 30 | Tests automatisés | — | — |
+| 31 | Performance de l'ORM | — | — |
 | 32 | Mettre à jour un module : scripts de migration | — | — |
 | 33 | Git, déploiement et publication sur l'App Store | — | — |
 | **Bonus** | | | |

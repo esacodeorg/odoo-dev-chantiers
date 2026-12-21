@@ -1,7 +1,7 @@
 {
-    'name': 'Gestion des chantiers',
-    'version': '20.0.1.3.0',
-    'summary': 'Suivre ses chantiers',
+    'name': 'Construction Sites',
+    'version': '20.0.1.4.0',
+    'summary': 'Track your construction sites',
     'author': 'esacode',
     'license': 'LGPL-3',
     'category': 'Services',

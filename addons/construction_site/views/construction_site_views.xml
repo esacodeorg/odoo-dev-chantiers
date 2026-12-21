@@ -30,7 +30,7 @@
                 </header>
                 <sheet>
                     <div class="alert alert-success" role="status" invisible="state != 'done'">
-                        Chantier terminé : le budget est figé.
+                        Site done: the budget is locked.
                     </div>
                     <field name="photo" widget="image" class="oe_avatar"/>
                     <group>
@@ -58,7 +58,7 @@
                                 </group>
                             </group>
                         </page>
-                        <page string="Tâches" name="tasks">
+                        <page string="Tasks" name="tasks">
                             <field name="task_ids">
                                 <list editable="bottom">
                                     <field name="name"/>
@@ -67,7 +67,7 @@
                             </field>
                         </page>
                         <page string="Description" name="description">
-                            <field name="description" placeholder="Travaux prévus, accès, remarques..."/>
+                            <field name="description" placeholder="Planned work, access, notes..."/>
                         </page>
                     </notebook>
                 </sheet>
@@ -77,15 +77,15 @@
 
     <!-- 3. Action : ouvre les chantiers, en liste puis en fiche -->
     <record id="construction_site_action" model="ir.actions.act_window">
-        <field name="name">Chantiers</field>
+        <field name="name">Construction Sites</field>
         <field name="res_model">construction.site</field>
         <field name="view_mode">list,form</field>
     </record>
 
     <!-- 4. Menus : l'application, puis l'entrée qui lance l'action -->
-    <menuitem id="construction_site_menu_root" name="Chantiers"
+    <menuitem id="construction_site_menu_root" name="Construction"
               web_icon="construction_site,static/description/icon.png"/>
-    <menuitem id="construction_site_menu_sites" name="Chantiers"
+    <menuitem id="construction_site_menu_sites" name="Sites"
               parent="construction_site_menu_root" action="construction_site_action"/>
 
 </odoo>

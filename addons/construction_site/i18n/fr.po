@@ -1,0 +1,219 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* construction_site
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261215\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 18:48+0000\n"
+"PO-Revision-Date: 2026-12-21 18:48+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_construction_site__surface
+msgid "Area (m²)"
+msgstr "Surface (m²)"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_construction_site__budget
+#: model_terms:ir.ui.view,arch_db:construction_site.construction_site_view_form
+msgid "Budget"
+msgstr "Budget"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_construction_site_tag__color
+msgid "Color"
+msgstr "Couleur"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_construction_site__company_id
+msgid "Company"
+msgstr "Société"
+
+#. module: construction_site
+#: model:ir.ui.menu,name:construction_site.construction_site_menu_root
+msgid "Construction"
+msgstr "Chantiers"
+
+#. module: construction_site
+#: model:ir.model,name:construction_site.model_construction_site
+msgid "Construction Site"
+msgstr "Chantier"
+
+#. module: construction_site
+#: model:ir.model,name:construction_site.model_construction_site_tag
+msgid "Construction Site Tag"
+msgstr "Étiquette de chantier"
+
+#. module: construction_site
+#: model:ir.model,name:construction_site.model_construction_site_task
+msgid "Construction Site Task"
+msgstr "Tâche de chantier"
+
+#. module: construction_site
+#: model:ir.actions.act_window,name:construction_site.construction_site_action
+#: model:ir.module.module,shortdesc:base.module_construction_site
+msgid "Construction Sites"
+msgstr "Chantiers"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_construction_site__create_uid
+#: model:ir.model.fields,field_description:construction_site.field_construction_site_tag__create_uid
+#: model:ir.model.fields,field_description:construction_site.field_construction_site_task__create_uid
+msgid "Created by"
+msgstr "Créé par"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_construction_site__create_date
+#: model:ir.model.fields,field_description:construction_site.field_construction_site_tag__create_date
+#: model:ir.model.fields,field_description:construction_site.field_construction_site_task__create_date
+msgid "Created on"
+msgstr "Créé le"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_construction_site__currency_id
+msgid "Currency"
+msgstr "Devise"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_construction_site__partner_id
+msgid "Customer"
+msgstr "Client"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_construction_site__description
+#: model_terms:ir.ui.view,arch_db:construction_site.construction_site_view_form
+msgid "Description"
+msgstr "Description"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_construction_site__display_name
+#: model:ir.model.fields,field_description:construction_site.field_construction_site_tag__display_name
+#: model:ir.model.fields,field_description:construction_site.field_construction_site_task__display_name
+msgid "Display Name"
+msgstr "Nom d'affichage"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_construction_site_task__is_done
+#: model:ir.model.fields.selection,name:construction_site.selection__construction_site__state__done
+msgid "Done"
+msgstr "Terminé"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_construction_site__id
+#: model:ir.model.fields,field_description:construction_site.field_construction_site_tag__id
+#: model:ir.model.fields,field_description:construction_site.field_construction_site_task__id
+msgid "ID"
+msgstr "ID"
+
+#. module: construction_site
+#: model:ir.model.fields.selection,name:construction_site.selection__construction_site__state__in_progress
+msgid "In Progress"
+msgstr "En cours"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_construction_site__write_uid
+#: model:ir.model.fields,field_description:construction_site.field_construction_site_tag__write_uid
+#: model:ir.model.fields,field_description:construction_site.field_construction_site_task__write_uid
+msgid "Last Updated by"
+msgstr "Dernière mise à jour par"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_construction_site__write_date
+#: model:ir.model.fields,field_description:construction_site.field_construction_site_tag__write_date
+#: model:ir.model.fields,field_description:construction_site.field_construction_site_task__write_date
+msgid "Last Updated on"
+msgstr "Dernière mise à jour le"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_construction_site_tag__name
+msgid "Name"
+msgstr "Nom"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_construction_site__floor_count
+msgid "Number of Floors"
+msgstr "Nombre de niveaux"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_construction_site__photo
+msgid "Photo"
+msgstr "Photo"
+
+#. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.construction_site_view_form
+msgid "Planned work, access, notes..."
+msgstr "Travaux prévus, accès, remarques..."
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_construction_site__is_public
+msgid "Public Contract"
+msgstr "Marché public"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_construction_site_task__site_id
+msgid "Site"
+msgstr "Chantier"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_construction_site__name
+msgid "Site Name"
+msgstr "Nom du chantier"
+
+#. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.construction_site_view_form
+msgid "Site done: the budget is locked."
+msgstr "Chantier terminé : le budget est verrouillé."
+
+#. module: construction_site
+#: model:ir.ui.menu,name:construction_site.construction_site_menu_sites
+msgid "Sites"
+msgstr "Chantiers"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_construction_site__start_date
+msgid "Start Date"
+msgstr "Date de début"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_construction_site__state
+msgid "Status"
+msgstr "État"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_construction_site__tag_ids
+msgid "Tags"
+msgstr "Étiquettes"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_construction_site_task__name
+msgid "Task"
+msgstr "Tâche"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_construction_site__task_ids
+#: model_terms:ir.ui.view,arch_db:construction_site.construction_site_view_form
+msgid "Tasks"
+msgstr "Tâches"
+
+#. module: construction_site
+#: model:ir.model.fields.selection,name:construction_site.selection__construction_site__state__todo
+msgid "To Start"
+msgstr "À démarrer"
+
+#. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.construction_site_view_list
+msgid "Total"
+msgstr "Total"
+
+#. module: construction_site
+#: model:ir.module.module,summary:base.module_construction_site
+msgid "Track your construction sites"
+msgstr "Suivre ses chantiers"
