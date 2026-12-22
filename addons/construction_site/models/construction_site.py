@@ -4,13 +4,15 @@ from odoo.exceptions import UserError, ValidationError
 
 class ConstructionSite(models.Model):
     _name = 'construction.site'
+    # Vidéo 14 : le chatter (suivi, activités, messages)
+    _inherit = ['mail.thread', 'mail.activity.mixin']
     _description = 'Construction Site'
 
     name = fields.Char(string='Site Name', required=True)
     # Vidéo 11 : référence automatique (séquence dans data/), tirée dans create depuis la vidéo 12
     reference = fields.Char(string='Reference', copy=False, readonly=True)
     # Vidéo 08 : le client est un contact (Many2one vers res.partner)
-    partner_id = fields.Many2one('res.partner', string='Customer')
+    partner_id = fields.Many2one('res.partner', string='Customer', tracking=True)
     start_date = fields.Date(string='Start Date', default=fields.Date.today)
     state = fields.Selection(
         [
@@ -20,6 +22,7 @@ class ConstructionSite(models.Model):
         ],
         string='Status',
         default='todo',
+        tracking=True,
     )
     description = fields.Text(string='Description')
 
@@ -32,7 +35,7 @@ class ConstructionSite(models.Model):
     # Montant avec devise : la devise suit la société (champ lié)
     company_id = fields.Many2one('res.company', string='Company', default=lambda self: self.env.company)
     currency_id = fields.Many2one(related='company_id.currency_id', string='Currency')
-    budget = fields.Monetary(string='Budget', currency_field='currency_id')
+    budget = fields.Monetary(string='Budget', currency_field='currency_id', tracking=True)
 
     # Vidéo 08 : les tâches (One2many) et les étiquettes (Many2many)
     task_ids = fields.One2many('construction.site.task', 'site_id', string='Tasks')
@@ -97,9 +100,22 @@ class ConstructionSite(models.Model):
         for vals in vals_list:
             if not vals.get('reference'):
                 vals['reference'] = self.env['ir.sequence'].next_by_code('construction.site')
-        return super().create(vals_list)
+        # Vidéo 14 : une activité « visite du chantier » à chaque création
+        sites = super().create(vals_list)
+        for site in sites:
+            site.activity_schedule(
+                'mail.mail_activity_data_todo',
+                date_deadline=fields.Date.add(fields.Date.today(), days=7),
+                summary=self.env._("Plan the site visit"),
+            )
+        return sites
 
     def write(self, vals):
         if 'partner_id' in vals and any(site.state == 'done' for site in self):
             raise UserError(self.env._("You cannot change the customer of a finished site."))
-        return super().write(vals)
+        res = super().write(vals)
+        # Vidéo 14 : une note dans le chatter quand le chantier est terminé
+        if vals.get('state') == 'done':
+            for site in self:
+                site.message_post(body=self.env._("The site is finished."))
+        return res

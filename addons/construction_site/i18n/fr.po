@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0-20261215\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 23:57+0000\n"
-"PO-Revision-Date: 2026-12-21 23:57+0000\n"
+"POT-Creation-Date: 2026-12-22 12:39+0000\n"
+"PO-Revision-Date: 2026-12-22 12:39+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: fr\n"
@@ -15,6 +15,36 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_construction_site__message_needaction
+msgid "Action Needed"
+msgstr "Nécessite une action"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_construction_site__activity_ids
+msgid "Activities"
+msgstr "Activités"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_construction_site__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Indicateur d’exception d’activité"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_construction_site__activity_plans_ids
+msgid "Activity Plans"
+msgstr "Plans d'activité"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_construction_site__activity_state
+msgid "Activity State"
+msgstr "Statut de l'activité"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_construction_site__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Icône de type d'activité"
 
 #. module: construction_site
 #. odoo-python
@@ -26,6 +56,11 @@ msgstr "Toutes les tâches doivent être terminées avant de clôturer le chanti
 #: model:ir.model.fields,field_description:construction_site.field_construction_site__surface
 msgid "Area (m²)"
 msgstr "Surface (m²)"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_construction_site__message_attachment_count
+msgid "Attachment Count"
+msgstr "Nombre de pièces jointes"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_construction_site__budget
@@ -123,6 +158,21 @@ msgid "Done"
 msgstr "Terminé"
 
 #. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_construction_site__message_follower_ids
+msgid "Followers"
+msgstr "Abonnés"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_construction_site__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Abonnés (Partenaires)"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_construction_site__has_message
+msgid "Has Message"
+msgstr "A un message"
+
+#. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_construction_site__id
 #: model:ir.model.fields,field_description:construction_site.field_construction_site_tag__id
 #: model:ir.model.fields,field_description:construction_site.field_construction_site_task__id
@@ -131,9 +181,34 @@ msgid "ID"
 msgstr "ID"
 
 #. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_construction_site__activity_exception_icon
+msgid "Icon"
+msgstr "Icône"
+
+#. module: construction_site
+#: model:ir.model.fields,help:construction_site.field_construction_site__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Icône pour indiquer une activité d'exception."
+
+#. module: construction_site
+#: model:ir.model.fields,help:construction_site.field_construction_site__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Si coché, de nouveaux messages demandent votre attention."
+
+#. module: construction_site
+#: model:ir.model.fields,help:construction_site.field_construction_site__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Si coché, certains messages ont une erreur de livraison."
+
+#. module: construction_site
 #: model:ir.model.fields.selection,name:construction_site.selection__construction_site__state__in_progress
 msgid "In Progress"
 msgstr "En cours"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_construction_site__message_is_follower
+msgid "Is Follower"
+msgstr "Est un abonné"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_construction_site__write_uid
@@ -150,9 +225,49 @@ msgid "Last Updated on"
 msgstr "Dernière mise à jour le"
 
 #. module: construction_site
+#: model:ir.model.fields,help:construction_site.field_construction_site__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr "Icône Material Symbols, par ex. checklist"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_construction_site__message_has_error
+msgid "Message Delivery error"
+msgstr "Erreur d'envoi du message"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_construction_site__message_ids
+msgid "Messages"
+msgstr "Messages"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_construction_site__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Échéance de mon activité"
+
+#. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_construction_site_tag__name
 msgid "Name"
 msgstr "Nom"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_construction_site__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Date limite de l'activité à venir"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_construction_site__activity_summary
+msgid "Next Activity Summary"
+msgstr "Résumé de l'activité suivante"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_construction_site__activity_type_id
+msgid "Next Activity Type"
+msgstr "Type d'activités à venir"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_construction_site__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Nombre d'actions"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_construction_site__floor_count
@@ -160,9 +275,30 @@ msgid "Number of Floors"
 msgstr "Nombre de niveaux"
 
 #. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_construction_site__message_has_error_counter
+msgid "Number of errors"
+msgstr "Nombre d'erreurs"
+
+#. module: construction_site
+#: model:ir.model.fields,help:construction_site.field_construction_site__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Nombre de messages nécessitant une action"
+
+#. module: construction_site
+#: model:ir.model.fields,help:construction_site.field_construction_site__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Nombre de messages avec des erreurs d'envoi"
+
+#. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_construction_site__photo
 msgid "Photo"
 msgstr "Photo"
+
+#. module: construction_site
+#. odoo-python
+#: code:addons/construction_site/models/construction_site.py:0
+msgid "Plan the site visit"
+msgstr "Planifier la visite du chantier"
 
 #. module: construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.construction_site_view_form
@@ -183,6 +319,11 @@ msgstr "Marché public"
 #: model:ir.model.fields,field_description:construction_site.field_construction_site__reference
 msgid "Reference"
 msgstr "Référence"
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_construction_site__activity_user_id
+msgid "Responsible User"
+msgstr "Utilisateur responsable"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_construction_site_task__site_id
@@ -228,6 +369,15 @@ msgid "Status"
 msgstr "État"
 
 #. module: construction_site
+#: model:ir.model.fields,help:construction_site.field_construction_site__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr "Statut basé sur les activités\nEn retard : l'échéance est déjà dépassée\nAujourd'hui : la date d'activité est aujourd'hui\nPlanifié : activités futures."
+
+#. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_construction_site__tag_ids
 msgid "Tags"
 msgstr "Étiquettes"
@@ -256,6 +406,12 @@ msgstr "Le budget ne peut pas être négatif."
 #. module: construction_site
 #. odoo-python
 #: code:addons/construction_site/models/construction_site.py:0
+msgid "The site is finished."
+msgstr "Le chantier est terminé."
+
+#. module: construction_site
+#. odoo-python
+#: code:addons/construction_site/models/construction_site.py:0
 msgid "This site starts before today. Check the date."
 msgstr "Ce chantier commence avant aujourd'hui. Vérifiez la date."
 
@@ -273,6 +429,11 @@ msgstr "Total"
 #: model:ir.module.module,summary:base.module_construction_site
 msgid "Track your construction sites"
 msgstr "Suivre ses chantiers"
+
+#. module: construction_site
+#: model:ir.model.fields,help:construction_site.field_construction_site__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Type d'activité d'exception enregistrée."
 
 #. module: construction_site
 #. odoo-python

@@ -62,7 +62,7 @@ Chaque vidéo a son étiquette Git : `git checkout video-05` affiche le code tel
 | **Partie 4** | **Étendre Odoo sans le casser** | | |
 | 12 | Héritage de modèles : `_inherit`, le piège du démarrage (mise à niveau en ligne de commande), surcharger `create` et `write` | [docs/12](docs/12-heritage-modeles.md) | `video-12` |
 | 13 | Héritage de vues : bouton intelligent, onglet, colonne, attributs, sous-liste, vues héritées et xpath introuvable | [docs/13](docs/13-heritage-vues.md) | `video-13` |
-| 14 | Le chatter : suivi, activités, messages | — | — |
+| 14 | Le chatter : suivi des modifications (`tracking`), activités planifiées par le code, notes avec `message_post` | [docs/14](docs/14-chatter.md) | `video-14` |
 | **Partie 5** | **L'interface** | | |
 | 15 | Recherche, filtres, regroupements, panneau de recherche, recherche sur plusieurs champs | — | — |
 | 16 | Kanban, calendrier, pivot et graphique | — | — |
