@@ -31,7 +31,10 @@ class ConstructionSite(models.Model):
         tracking=True,
     )
     # Vidéo 17 : priorité affichée en étoiles (widget priority)
-    priority = fields.Selection([('0', 'Normal'), ('1', 'High')], string='Priority', default='0')
+    priority = fields.Selection(
+        [('0', 'Normal'), ('1', 'High')],
+        string='Priority', default='0',
+    )
     description = fields.Text(string='Description')
 
     # Vidéo 07 : types de champs
@@ -68,7 +71,7 @@ class ConstructionSite(models.Model):
             'view_mode': 'list,form',
             'domain': [('site_id', '=', self.id)],
             'context': {'default_site_id': self.id},
-            # en dernier : l'extracteur de traductions lirait sinon le tuple du domaine comme un texte
+            # en dernier : sinon l'extracteur lit le domaine comme un texte
             'name': self.env._("Tasks"),
         }
 

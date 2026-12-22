@@ -17,8 +17,10 @@
                 <field name="budget" sum="Total" width="190px"/>
                 <field name="progress" widget="progressbar"/>
                 <field name="currency_id" column_invisible="True"/>
-                <field name="state" widget="badge" decoration-info="state == 'todo'"
-                       decoration-warning="state == 'in_progress'" decoration-success="state == 'done'"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'todo'"
+                       decoration-warning="state == 'in_progress'"
+                       decoration-success="state == 'done'"/>
             </list>
         </field>
     </record>
@@ -35,8 +37,10 @@
                 <sheet>
                     <!-- Vidéo 17 : bouton intelligent -->
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_view_tasks" type="object" class="oe_stat_button" icon="checklist">
-                            <field name="task_count" widget="statinfo" string="Tasks"/>
+                        <button name="action_view_tasks" type="object"
+                                class="oe_stat_button" icon="checklist">
+                            <field name="task_count" widget="statinfo"
+                                   string="Tasks"/>
                         </button>
                     </div>
                     <div class="alert alert-success" role="status" invisible="state != 'done'">
@@ -55,7 +59,8 @@
                         <group>
                             <field name="start_date"/>
                             <field name="is_public" widget="boolean_toggle"/>
-                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <field name="user_id"
+                                   widget="many2one_avatar_user"/>
                         </group>
                     </group>
                     <notebook>

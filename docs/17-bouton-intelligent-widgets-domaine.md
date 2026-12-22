@@ -21,8 +21,10 @@ def action_view_tasks(self):
 
 ```xml
 <div class="oe_button_box" name="button_box">
-    <button name="action_view_tasks" type="object" class="oe_stat_button" icon="checklist">
-        <field name="task_count" widget="statinfo" string="Tasks"/>
+    <button name="action_view_tasks" type="object"
+            class="oe_stat_button" icon="checklist">
+        <field name="task_count" widget="statinfo"
+               string="Tasks"/>
     </button>
 </div>
 ```
@@ -35,13 +37,18 @@ def action_view_tasks(self):
 ## 17-2 · Widgets
 
 ```python
-priority = fields.Selection([('0', 'Normal'), ('1', 'High')], string='Priority', default='0')
+priority = fields.Selection(
+    [('0', 'Normal'), ('1', 'High')],
+    string='Priority', default='0',
+)
 ```
 
 ```xml
 <field name="priority" widget="priority"/>
-<field name="state" widget="badge" decoration-info="state == 'todo'"
-       decoration-warning="state == 'in_progress'" decoration-success="state == 'done'"/>
+<field name="state" widget="badge"
+       decoration-info="state == 'todo'"
+       decoration-warning="state == 'in_progress'"
+       decoration-success="state == 'done'"/>
 ```
 
 Un widget change l'affichage et la saisie, jamais la donnée stockée.
