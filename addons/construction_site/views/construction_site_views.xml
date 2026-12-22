@@ -7,6 +7,7 @@
         <field name="model">construction.site</field>
         <field name="arch" type="xml">
             <list decoration-success="state == 'done'">
+                <field name="priority" widget="priority"/>
                 <field name="reference"/>
                 <field name="name"/>
                 <field name="partner_id"/>
@@ -16,7 +17,8 @@
                 <field name="budget" sum="Total" width="190px"/>
                 <field name="progress" widget="progressbar"/>
                 <field name="currency_id" column_invisible="True"/>
-                <field name="state"/>
+                <field name="state" widget="badge" decoration-info="state == 'todo'"
+                       decoration-warning="state == 'in_progress'" decoration-success="state == 'done'"/>
             </list>
         </field>
     </record>
@@ -31,6 +33,12 @@
                     <field name="state" widget="statusbar" options="{'clickable': '1'}"/>
                 </header>
                 <sheet>
+                    <!-- Vidéo 17 : bouton intelligent -->
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_tasks" type="object" class="oe_stat_button" icon="checklist">
+                            <field name="task_count" widget="statinfo" string="Tasks"/>
+                        </button>
+                    </div>
                     <div class="alert alert-success" role="status" invisible="state != 'done'">
                         Site done: the budget is locked.
                     </div>
@@ -38,15 +46,16 @@
                     <group>
                         <group>
                             <field name="name"/>
+                            <field name="priority" widget="priority"/>
                             <field name="reference" force_save="1"/>
                             <field name="partner_id" required="state != 'todo'"/>
                             <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
-                            <field name="task_count"/>
                             <field name="progress" widget="progressbar"/>
                         </group>
                         <group>
                             <field name="start_date"/>
                             <field name="is_public" widget="boolean_toggle"/>
+                            <field name="user_id" widget="many2one_avatar_user"/>
                         </group>
                     </group>
                     <notebook>
@@ -79,6 +88,19 @@
                 <!-- Vidéo 14 : le chatter, après la feuille -->
                 <chatter/>
             </form>
+        </field>
+    </record>
+
+    <!-- Vidéo 17 : liste des tâches, ouverte par le bouton intelligent -->
+    <record id="construction_site_task_view_list" model="ir.ui.view">
+        <field name="name">construction.site.task.list</field>
+        <field name="model">construction.site.task</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="name"/>
+                <field name="site_id"/>
+                <field name="is_done"/>
+            </list>
         </field>
     </record>
 

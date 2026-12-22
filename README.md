@@ -66,7 +66,7 @@ Chaque vidéo a son étiquette Git : `git checkout video-05` affiche le code tel
 | **Partie 5** | **L'interface** | | |
 | 15 | Recherche : vue de recherche sur plusieurs champs (`filter_domain`), filtres et regroupements, panneau de recherche, filtre par défaut | [docs/15](docs/15-recherche.md) | `video-15` |
 | 16 | Vues kanban (colonnes par état), calendrier, pivot et graphique | [docs/16](docs/16-vues-kanban-calendrier-pivot-graphique.md) | `video-16` |
-| 17 | Barre de statut, boutons intelligents, widgets, domaines et contexte | — | — |
+| 17 | Bouton intelligent, widgets (priorité, pastilles), domaine et valeur par défaut | [docs/17](docs/17-bouton-intelligent-widgets-domaine.md) | `video-17` |
 | **Partie 6** | **La logique métier** | | |
 | 18 | Boutons et statuts | — | — |
 | 19 | Assistants (wizards) | — | — |

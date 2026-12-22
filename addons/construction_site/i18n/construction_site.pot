@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0-20261215\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 14:01+0000\n"
-"PO-Revision-Date: 2026-12-22 14:01+0000\n"
+"POT-Creation-Date: 2026-12-22 18:21+0000\n"
+"PO-Revision-Date: 2026-12-22 18:21+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -173,6 +173,11 @@ msgid "Has Message"
 msgstr ""
 
 #. module: construction_site
+#: model:ir.model.fields.selection,name:construction_site.selection__construction_site__priority__1
+msgid "High"
+msgstr ""
+
+#. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_construction_site__id
 #: model:ir.model.fields,field_description:construction_site.field_construction_site_tag__id
 #: model:ir.model.fields,field_description:construction_site.field_construction_site_task__id
@@ -266,6 +271,11 @@ msgid "Next Activity Type"
 msgstr ""
 
 #. module: construction_site
+#: model:ir.model.fields.selection,name:construction_site.selection__construction_site__priority__0
+msgid "Normal"
+msgstr ""
+
+#. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_construction_site__message_needaction_counter
 msgid "Number of Actions"
 msgstr ""
@@ -307,6 +317,11 @@ msgid "Planned work, access, notes..."
 msgstr ""
 
 #. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_construction_site__priority
+msgid "Priority"
+msgstr ""
+
+#. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_construction_site__progress
 msgid "Progress"
 msgstr ""
@@ -336,6 +351,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:construction_site.field_res_partner__site_count
 #: model:ir.model.fields,field_description:construction_site.field_res_users__site_count
 msgid "Site Count"
+msgstr ""
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_construction_site__user_id
+msgid "Site Manager"
 msgstr ""
 
 #. module: construction_site
@@ -397,6 +417,8 @@ msgid "Task Count"
 msgstr ""
 
 #. module: construction_site
+#. odoo-python
+#: code:addons/construction_site/models/construction_site.py:0
 #: model:ir.model.fields,field_description:construction_site.field_construction_site__task_ids
 #: model_terms:ir.ui.view,arch_db:construction_site.construction_site_view_form
 msgid "Tasks"

@@ -14,6 +14,12 @@ class ConstructionSite(models.Model):
     # Vidéo 08 : le client est un contact (Many2one vers res.partner)
     partner_id = fields.Many2one('res.partner', string='Customer', tracking=True)
     start_date = fields.Date(string='Start Date', default=fields.Date.today)
+    # Vidéo 17 : un responsable interne, l'utilisateur connecté par défaut
+    user_id = fields.Many2one(
+        'res.users', string='Site Manager', tracking=True,
+        default=lambda self: self.env.user,
+        domain=[('share', '=', False)],
+    )
     state = fields.Selection(
         [
             ('todo', 'To Start'),
@@ -24,6 +30,8 @@ class ConstructionSite(models.Model):
         default='todo',
         tracking=True,
     )
+    # Vidéo 17 : priorité affichée en étoiles (widget priority)
+    priority = fields.Selection([('0', 'Normal'), ('1', 'High')], string='Priority', default='0')
     description = fields.Text(string='Description')
 
     # Vidéo 07 : types de champs
@@ -50,6 +58,19 @@ class ConstructionSite(models.Model):
     def _compute_task_count(self):
         for site in self:
             site.task_count = len(site.task_ids)
+
+    # Vidéo 17 : bouton intelligent, les tâches de ce chantier
+    def action_view_tasks(self):
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_window',
+            'res_model': 'construction.site.task',
+            'view_mode': 'list,form',
+            'domain': [('site_id', '=', self.id)],
+            'context': {'default_site_id': self.id},
+            # en dernier : l'extracteur de traductions lirait sinon le tuple du domaine comme un texte
+            'name': self.env._("Tasks"),
+        }
 
     @api.depends('task_ids.is_done')
     def _compute_progress(self):
