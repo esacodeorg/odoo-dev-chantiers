@@ -65,7 +65,7 @@ Chaque vidéo a son étiquette Git : `git checkout video-05` affiche le code tel
 | 14 | Le chatter : suivi des modifications (`tracking`), activités planifiées par le code, notes avec `message_post` | [docs/14](docs/14-chatter.md) | `video-14` |
 | **Partie 5** | **L'interface** | | |
 | 15 | Recherche : vue de recherche sur plusieurs champs (`filter_domain`), filtres et regroupements, panneau de recherche, filtre par défaut | [docs/15](docs/15-recherche.md) | `video-15` |
-| 16 | Kanban, calendrier, pivot et graphique | — | — |
+| 16 | Vues kanban (colonnes par état), calendrier, pivot et graphique | [docs/16](docs/16-vues-kanban-calendrier-pivot-graphique.md) | `video-16` |
 | 17 | Barre de statut, boutons intelligents, widgets, domaines et contexte | — | — |
 | **Partie 6** | **La logique métier** | | |
 | 18 | Boutons et statuts | — | — |
