@@ -68,7 +68,7 @@ Chaque vidéo a son étiquette Git : `git checkout video-05` affiche le code tel
 | 16 | Vues kanban (colonnes par état), calendrier, pivot et graphique | [docs/16](docs/16-vues-kanban-calendrier-pivot-graphique.md) | `video-16` |
 | 17 | Bouton intelligent, widgets (priorité, pastilles), domaine et valeur par défaut | [docs/17](docs/17-bouton-intelligent-widgets-domaine.md) | `video-17` |
 | **Partie 6** | **La logique métier** | | |
-| 18 | Boutons et statuts | — | — |
+| 18 | Boutons d'action (démarrer, terminer, annuler avec confirmation), vérification dans la méthode | [docs/18](docs/18-boutons-statuts.md) | `video-18` |
 | 19 | Assistants (wizards) | — | — |
 | 20 | Actions serveur, automatisations et webhooks, tâches planifiées | — | — |
 | **Partie 7** | **La sécurité** | | |

@@ -25,6 +25,7 @@ class ConstructionSite(models.Model):
             ('todo', 'To Start'),
             ('in_progress', 'In Progress'),
             ('done', 'Done'),
+            ('cancel', 'Cancelled'),  # Vidéo 18
         ],
         string='Status',
         default='todo',
@@ -143,3 +144,19 @@ class ConstructionSite(models.Model):
             for site in self:
                 site.message_post(body=self.env._("The site is finished."))
         return res
+
+    # Vidéo 18 : boutons de l'en-tête (un write : suivi et contraintes)
+    def action_start(self):
+        for site in self:
+            if not site.partner_id:
+                raise UserError(self.env._("Choose a customer first."))
+        self.write({'state': 'in_progress'})
+
+    def action_done(self):
+        self.write({'state': 'done'})
+
+    def action_cancel(self):
+        self.write({'state': 'cancel'})
+
+    def action_reset(self):
+        self.write({'state': 'todo'})

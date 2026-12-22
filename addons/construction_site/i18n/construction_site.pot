@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0-20261215\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 18:21+0000\n"
-"PO-Revision-Date: 2026-12-22 18:21+0000\n"
+"POT-Creation-Date: 2026-12-22 21:05+0000\n"
+"PO-Revision-Date: 2026-12-22 21:05+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -65,6 +65,27 @@ msgstr ""
 #: model:ir.model.fields,field_description:construction_site.field_construction_site__budget
 #: model_terms:ir.ui.view,arch_db:construction_site.construction_site_view_form
 msgid "Budget"
+msgstr ""
+
+#. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.construction_site_view_form
+msgid "Cancel"
+msgstr ""
+
+#. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.construction_site_view_form
+msgid "Cancel this site?"
+msgstr ""
+
+#. module: construction_site
+#: model:ir.model.fields.selection,name:construction_site.selection__construction_site__state__cancel
+msgid "Cancelled"
+msgstr ""
+
+#. module: construction_site
+#. odoo-python
+#: code:addons/construction_site/models/construction_site.py:0
+msgid "Choose a customer first."
 msgstr ""
 
 #. module: construction_site
@@ -231,6 +252,11 @@ msgid "Last Updated on"
 msgstr ""
 
 #. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.construction_site_view_form
+msgid "Mark as Done"
+msgstr ""
+
+#. module: construction_site
 #: model:ir.model.fields,help:construction_site.field_construction_site__activity_type_icon
 msgid "Material Symbols icon e.g. checklist"
 msgstr ""
@@ -338,6 +364,11 @@ msgid "Reference"
 msgstr ""
 
 #. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.construction_site_view_form
+msgid "Reset"
+msgstr ""
+
+#. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_construction_site__activity_user_id
 msgid "Responsible User"
 msgstr ""
@@ -372,6 +403,11 @@ msgstr ""
 #: model:ir.ui.menu,name:construction_site.construction_site_menu_sites
 #: model_terms:ir.ui.view,arch_db:construction_site.view_partner_form_construction
 msgid "Sites"
+msgstr ""
+
+#. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.construction_site_view_form
+msgid "Start"
 msgstr ""
 
 #. module: construction_site

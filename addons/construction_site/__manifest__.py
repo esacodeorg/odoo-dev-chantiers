@@ -1,6 +1,6 @@
 {
     'name': 'Construction Sites',
-    'version': '20.0.1.12.0',
+    'version': '20.0.1.13.0',
     'summary': 'Track your construction sites',
     'author': 'esacode',
     'license': 'LGPL-3',

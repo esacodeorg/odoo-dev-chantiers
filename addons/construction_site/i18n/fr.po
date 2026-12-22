@@ -69,6 +69,27 @@ msgid "Budget"
 msgstr "Budget"
 
 #. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.construction_site_view_form
+msgid "Cancel"
+msgstr "Annuler"
+
+#. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.construction_site_view_form
+msgid "Cancel this site?"
+msgstr "Annuler ce chantier ?"
+
+#. module: construction_site
+#: model:ir.model.fields.selection,name:construction_site.selection__construction_site__state__cancel
+msgid "Cancelled"
+msgstr "Annulé"
+
+#. module: construction_site
+#. odoo-python
+#: code:addons/construction_site/models/construction_site.py:0
+msgid "Choose a customer first."
+msgstr "Choisissez d'abord un client."
+
+#. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_construction_site_tag__color
 msgid "Color"
 msgstr "Couleur"
@@ -232,6 +253,11 @@ msgid "Last Updated on"
 msgstr "Dernière mise à jour le"
 
 #. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.construction_site_view_form
+msgid "Mark as Done"
+msgstr "Terminer"
+
+#. module: construction_site
 #: model:ir.model.fields,help:construction_site.field_construction_site__activity_type_icon
 msgid "Material Symbols icon e.g. checklist"
 msgstr "Icône Material Symbols, par ex. checklist"
@@ -339,6 +365,11 @@ msgid "Reference"
 msgstr "Référence"
 
 #. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.construction_site_view_form
+msgid "Reset"
+msgstr "Remettre à démarrer"
+
+#. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_construction_site__activity_user_id
 msgid "Responsible User"
 msgstr "Utilisateur responsable"
@@ -374,6 +405,11 @@ msgstr "Chantier terminé : le budget est verrouillé."
 #: model_terms:ir.ui.view,arch_db:construction_site.view_partner_form_construction
 msgid "Sites"
 msgstr "Chantiers"
+
+#. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.construction_site_view_form
+msgid "Start"
+msgstr "Démarrer"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_construction_site__start_date

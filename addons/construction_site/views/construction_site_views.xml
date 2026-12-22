@@ -20,7 +20,8 @@
                 <field name="state" widget="badge"
                        decoration-info="state == 'todo'"
                        decoration-warning="state == 'in_progress'"
-                       decoration-success="state == 'done'"/>
+                       decoration-success="state == 'done'"
+                       decoration-muted="state == 'cancel'"/>
             </list>
         </field>
     </record>
@@ -32,7 +33,20 @@
         <field name="arch" type="xml">
             <form>
                 <header>
-                    <field name="state" widget="statusbar" options="{'clickable': '1'}"/>
+                    <!-- Vidéo 18 : boutons d'action, la barre de statut n'est plus cliquable -->
+                    <button name="action_start" type="object"
+                            string="Start" class="btn-primary"
+                            invisible="state != 'todo'"/>
+                    <button name="action_done" type="object"
+                            string="Mark as Done" class="btn-primary"
+                            invisible="state != 'in_progress'"/>
+                    <button name="action_cancel" type="object"
+                            string="Cancel" confirm="Cancel this site?"
+                            invisible="state not in ('todo', 'in_progress')"/>
+                    <button name="action_reset" type="object"
+                            string="Reset" invisible="state != 'cancel'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="todo,in_progress,done"/>
                 </header>
                 <sheet>
                     <!-- Vidéo 17 : bouton intelligent -->
