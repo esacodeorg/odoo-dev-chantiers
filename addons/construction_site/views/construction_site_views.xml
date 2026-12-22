@@ -82,11 +82,41 @@
         </field>
     </record>
 
+    <!-- Vidéo 15 : vue de recherche (champs, filtres, regroupements, panneau) -->
+    <record id="construction_site_view_search" model="ir.ui.view">
+        <field name="name">construction.site.search</field>
+        <field name="model">construction.site</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" filter_domain="['|', ('name', 'ilike', self), ('reference', 'ilike', self)]"/>
+                <field name="partner_id"/>
+                <field name="tag_ids"/>
+                <filter name="filter_todo" string="To Start" domain="[('state', '=', 'todo')]"/>
+                <filter name="filter_in_progress" string="In Progress" domain="[('state', '=', 'in_progress')]"/>
+                <separator/>
+                <filter name="filter_public" string="Public Contract" domain="[('is_public', '=', True)]"/>
+                <separator/>
+                <filter name="filter_start_date" string="Start Date" date="start_date"/>
+                <group>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_partner" string="Customer" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_start_date" string="Start Date" context="{'group_by': 'start_date'}"/>
+                </group>
+                <searchpanel>
+                    <field name="state" enable_counters="1"/>
+                    <field name="tag_ids" select="multi" enable_counters="1"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
     <!-- 3. Action : ouvre les chantiers, en liste puis en fiche -->
     <record id="construction_site_action" model="ir.actions.act_window">
         <field name="name">Construction Sites</field>
         <field name="res_model">construction.site</field>
         <field name="view_mode">list,form</field>
+        <!-- Vidéo 15 : chantiers à démarrer ou en cours, dès l'ouverture -->
+        <field name="context">{'search_default_filter_todo': 1, 'search_default_filter_in_progress': 1}</field>
     </record>
 
     <!-- 4. Menus : l'application, puis l'entrée qui lance l'action -->

@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0-20261215\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 12:39+0000\n"
-"PO-Revision-Date: 2026-12-22 12:39+0000\n"
+"POT-Creation-Date: 2026-12-22 14:01+0000\n"
+"PO-Revision-Date: 2026-12-22 14:01+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -133,6 +133,7 @@ msgstr ""
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_construction_site__partner_id
+#: model_terms:ir.ui.view,arch_db:construction_site.construction_site_view_search
 msgid "Customer"
 msgstr ""
 
@@ -201,6 +202,7 @@ msgstr ""
 
 #. module: construction_site
 #: model:ir.model.fields.selection,name:construction_site.selection__construction_site__state__in_progress
+#: model_terms:ir.ui.view,arch_db:construction_site.construction_site_view_search
 msgid "In Progress"
 msgstr ""
 
@@ -311,6 +313,7 @@ msgstr ""
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_construction_site__is_public
+#: model_terms:ir.ui.view,arch_db:construction_site.construction_site_view_search
 msgid "Public Contract"
 msgstr ""
 
@@ -353,6 +356,7 @@ msgstr ""
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_construction_site__start_date
+#: model_terms:ir.ui.view,arch_db:construction_site.construction_site_view_search
 msgid "Start Date"
 msgstr ""
 
@@ -364,6 +368,7 @@ msgstr ""
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_construction_site__state
+#: model_terms:ir.ui.view,arch_db:construction_site.construction_site_view_search
 msgid "Status"
 msgstr ""
 
@@ -416,6 +421,7 @@ msgstr ""
 
 #. module: construction_site
 #: model:ir.model.fields.selection,name:construction_site.selection__construction_site__state__todo
+#: model_terms:ir.ui.view,arch_db:construction_site.construction_site_view_search
 msgid "To Start"
 msgstr ""
 
