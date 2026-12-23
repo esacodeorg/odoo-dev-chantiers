@@ -40,8 +40,9 @@
                     <button name="action_done" type="object"
                             string="Mark as Done" class="btn-primary"
                             invisible="state != 'in_progress'"/>
-                    <button name="action_cancel" type="object"
-                            string="Cancel" confirm="Cancel this site?"
+                    <!-- Vidéo 19 : le bouton ouvre l'assistant (motif) -->
+                    <button name="%(construction_site_cancel_action)d"
+                            type="action" string="Cancel"
                             invisible="state not in ('todo', 'in_progress')"/>
                     <button name="action_reset" type="object"
                             string="Reset" invisible="state != 'cancel'"/>

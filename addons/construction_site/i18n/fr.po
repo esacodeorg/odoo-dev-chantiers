@@ -17,6 +17,12 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: construction_site
+#. odoo-python
+#: code:addons/construction_site/wizard/construction_site_cancel.py:0
+msgid "A finished site cannot be cancelled."
+msgstr "Un chantier terminé ne peut pas être annulé."
+
+#. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_construction_site__message_needaction
 msgid "Action Needed"
 msgstr "Nécessite une action"
@@ -74,9 +80,25 @@ msgid "Cancel"
 msgstr "Annuler"
 
 #. module: construction_site
-#: model_terms:ir.ui.view,arch_db:construction_site.construction_site_view_form
-msgid "Cancel this site?"
-msgstr "Annuler ce chantier ?"
+#: model:ir.model,name:construction_site.model_construction_site_cancel
+msgid "Cancel Construction Site"
+msgstr "Annulation de chantier"
+
+#. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.construction_site_cancel_view_form
+msgid "Cancel Sites"
+msgstr "Annuler les chantiers"
+
+#. module: construction_site
+#: model:ir.actions.act_window,name:construction_site.construction_site_cancel_action
+msgid "Cancel with a reason"
+msgstr "Annuler avec un motif"
+
+#. module: construction_site
+#. odoo-python
+#: code:addons/construction_site/wizard/construction_site_cancel.py:0
+msgid "Cancellation reason"
+msgstr "Motif d'annulation"
 
 #. module: construction_site
 #: model:ir.model.fields.selection,name:construction_site.selection__construction_site__state__cancel
@@ -136,6 +158,7 @@ msgstr "Contact"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_construction_site__create_uid
+#: model:ir.model.fields,field_description:construction_site.field_construction_site_cancel__create_uid
 #: model:ir.model.fields,field_description:construction_site.field_construction_site_tag__create_uid
 #: model:ir.model.fields,field_description:construction_site.field_construction_site_task__create_uid
 msgid "Created by"
@@ -143,6 +166,7 @@ msgstr "Créé par"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_construction_site__create_date
+#: model:ir.model.fields,field_description:construction_site.field_construction_site_cancel__create_date
 #: model:ir.model.fields,field_description:construction_site.field_construction_site_tag__create_date
 #: model:ir.model.fields,field_description:construction_site.field_construction_site_task__create_date
 msgid "Created on"
@@ -166,7 +190,13 @@ msgid "Description"
 msgstr "Description"
 
 #. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.construction_site_cancel_view_form
+msgid "Discard"
+msgstr "Abandonner"
+
+#. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_construction_site__display_name
+#: model:ir.model.fields,field_description:construction_site.field_construction_site_cancel__display_name
 #: model:ir.model.fields,field_description:construction_site.field_construction_site_tag__display_name
 #: model:ir.model.fields,field_description:construction_site.field_construction_site_task__display_name
 #: model:ir.model.fields,field_description:construction_site.field_res_partner__display_name
@@ -201,6 +231,7 @@ msgstr "Haute"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_construction_site__id
+#: model:ir.model.fields,field_description:construction_site.field_construction_site_cancel__id
 #: model:ir.model.fields,field_description:construction_site.field_construction_site_tag__id
 #: model:ir.model.fields,field_description:construction_site.field_construction_site_task__id
 #: model:ir.model.fields,field_description:construction_site.field_res_partner__id
@@ -240,6 +271,7 @@ msgstr "Est un abonné"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_construction_site__write_uid
+#: model:ir.model.fields,field_description:construction_site.field_construction_site_cancel__write_uid
 #: model:ir.model.fields,field_description:construction_site.field_construction_site_tag__write_uid
 #: model:ir.model.fields,field_description:construction_site.field_construction_site_task__write_uid
 msgid "Last Updated by"
@@ -247,6 +279,7 @@ msgstr "Dernière mise à jour par"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_construction_site__write_date
+#: model:ir.model.fields,field_description:construction_site.field_construction_site_cancel__write_date
 #: model:ir.model.fields,field_description:construction_site.field_construction_site_tag__write_date
 #: model:ir.model.fields,field_description:construction_site.field_construction_site_task__write_date
 msgid "Last Updated on"
@@ -360,6 +393,11 @@ msgid "Public Contract"
 msgstr "Marché public"
 
 #. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_construction_site_cancel__reason
+msgid "Reason"
+msgstr "Motif"
+
+#. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_construction_site__reference
 msgid "Reference"
 msgstr "Référence"
@@ -375,6 +413,7 @@ msgid "Responsible User"
 msgstr "Utilisateur responsable"
 
 #. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_construction_site_cancel__site_ids
 #: model:ir.model.fields,field_description:construction_site.field_construction_site_task__site_id
 msgid "Site"
 msgstr "Chantier"
@@ -498,6 +537,11 @@ msgstr "Suivre ses chantiers"
 #: model:ir.model.fields,help:construction_site.field_construction_site__activity_exception_decoration
 msgid "Type of the exception activity on record."
 msgstr "Type d'activité d'exception enregistrée."
+
+#. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.construction_site_cancel_view_form
+msgid "Why are you cancelling?"
+msgstr "Pourquoi annuler ?"
 
 #. module: construction_site
 #. odoo-python

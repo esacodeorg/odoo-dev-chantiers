@@ -69,7 +69,7 @@ Chaque vidéo a son étiquette Git : `git checkout video-05` affiche le code tel
 | 17 | Bouton intelligent, widgets (priorité, pastilles), domaine et valeur par défaut | [docs/17](docs/17-bouton-intelligent-widgets-domaine.md) | `video-17` |
 | **Partie 6** | **La logique métier** | | |
 | 18 | Boutons d'action (démarrer, terminer, annuler avec confirmation), vérification dans la méthode | [docs/18](docs/18-boutons-statuts.md) | `video-18` |
-| 19 | Assistants (wizards) | — | — |
+| 19 | Assistants : TransientModel, fenêtre (target new), menu Actions, bouton type action, garde-fou et message | [docs/19](docs/19-assistants.md) | `video-19` |
 | 20 | Actions serveur, automatisations et webhooks, tâches planifiées | — | — |
 | **Partie 7** | **La sécurité** | | |
 | 21 | Groupes et règles d'enregistrement | — | — |
