@@ -70,7 +70,7 @@ Chaque vidéo a son étiquette Git : `git checkout video-05` affiche le code tel
 | **Partie 6** | **La logique métier** | | |
 | 18 | Boutons d'action (démarrer, terminer, annuler avec confirmation), vérification dans la méthode | [docs/18](docs/18-boutons-statuts.md) | `video-18` |
 | 19 | Assistants : TransientModel, fenêtre (target new), menu Actions, bouton type action, garde-fou et message | [docs/19](docs/19-assistants.md) | `video-19` |
-| 20 | Actions serveur, automatisations et webhooks, tâches planifiées | — | — |
+| 20 | Actions serveur, tâches planifiées (`ir.cron`), règles d'automatisation et webhook | [docs/20](docs/20-automatiser.md) | `video-20` |
 | **Partie 7** | **La sécurité** | | |
 | 21 | Groupes et règles d'enregistrement | — | — |
 | 22 | Multi-société | — | — |

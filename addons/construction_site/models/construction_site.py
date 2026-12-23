@@ -145,6 +145,18 @@ class ConstructionSite(models.Model):
                 site.message_post(body=self.env._("The site is finished."))
         return res
 
+    # Vidéo 20 : appelée chaque jour par la tâche planifiée (data/construction_site_cron.xml)
+    @api.model
+    def _cron_remind_late_sites(self):
+        sites = self.search([
+            ('state', '=', 'todo'),
+            ('start_date', '<', fields.Date.today()),
+            ('activity_ids', '=', False),
+        ])
+        for site in sites:
+            site.activity_schedule(
+                'construction_site.mail_activity_type_start')
+
     # Vidéo 18 : boutons de l'en-tête (un write : suivi et contraintes)
     def action_start(self):
         for site in self:

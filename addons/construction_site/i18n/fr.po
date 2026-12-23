@@ -152,6 +152,11 @@ msgid "Construction Sites"
 msgstr "Chantiers"
 
 #. module: construction_site
+#: model:ir.actions.server,name:construction_site.ir_cron_construction_site_remind_ir_actions_server
+msgid "Construction: Remind Late Sites"
+msgstr "Chantiers : relancer les chantiers en retard"
+
+#. module: construction_site
 #: model:ir.model,name:construction_site.model_res_partner
 msgid "Contact"
 msgstr "Contact"
@@ -457,10 +462,20 @@ msgid "Start Date"
 msgstr "Date de début"
 
 #. module: construction_site
+#: model:ir.actions.server,name:construction_site.construction_site_action_start
+msgid "Start Sites"
+msgstr "Démarrer les chantiers"
+
+#. module: construction_site
 #. odoo-python
 #: code:addons/construction_site/models/construction_site.py:0
 msgid "Start date in the past"
 msgstr "Date de début passée"
+
+#. module: construction_site
+#: model:mail.activity.type,name:construction_site.mail_activity_type_start
+msgid "Start the site"
+msgstr "Démarrer le chantier"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_construction_site__state

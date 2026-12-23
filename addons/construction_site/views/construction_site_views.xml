@@ -221,6 +221,16 @@
         <field name="context">{'search_default_filter_todo': 1, 'search_default_filter_in_progress': 1}</field>
     </record>
 
+    <!-- Vidéo 20 : action serveur, dans le menu Actions de la liste -->
+    <record id="construction_site_action_start" model="ir.actions.server">
+        <field name="name">Start Sites</field>
+        <field name="model_id" ref="model_construction_site"/>
+        <field name="binding_model_id" ref="model_construction_site"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">records.action_start()</field>
+    </record>
+
     <!-- 4. Menus : l'application, puis l'entrée qui lance l'action -->
     <menuitem id="construction_site_menu_root" name="Construction"
               web_icon="construction_site,static/description/icon.png"/>

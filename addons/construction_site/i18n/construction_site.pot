@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0-20261215\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 10:05+0000\n"
-"PO-Revision-Date: 2026-12-23 10:05+0000\n"
+"POT-Creation-Date: 2026-12-23 23:28+0000\n"
+"PO-Revision-Date: 2026-12-23 23:28+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -148,6 +148,11 @@ msgstr ""
 #: model:ir.module.module,shortdesc:base.module_construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.view_partner_form_construction
 msgid "Construction Sites"
+msgstr ""
+
+#. module: construction_site
+#: model:ir.actions.server,name:construction_site.ir_cron_construction_site_remind_ir_actions_server
+msgid "Construction: Remind Late Sites"
 msgstr ""
 
 #. module: construction_site
@@ -456,9 +461,19 @@ msgid "Start Date"
 msgstr ""
 
 #. module: construction_site
+#: model:ir.actions.server,name:construction_site.construction_site_action_start
+msgid "Start Sites"
+msgstr ""
+
+#. module: construction_site
 #. odoo-python
 #: code:addons/construction_site/models/construction_site.py:0
 msgid "Start date in the past"
+msgstr ""
+
+#. module: construction_site
+#: model:mail.activity.type,name:construction_site.mail_activity_type_start
+msgid "Start the site"
 msgstr ""
 
 #. module: construction_site
