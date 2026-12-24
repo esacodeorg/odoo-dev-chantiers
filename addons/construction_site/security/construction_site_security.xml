@@ -48,4 +48,12 @@
         <field name="operation">crud</field>
         <field name="domain">[('site_id', 'access', 'write')]</field>
     </record>
+
+    <!-- Vidéo 22 : restriction (sans groupe) : seulement les sociétés cochées dans le sélecteur -->
+    <record id="access_construction_site_company" model="ir.access">
+        <field name="name">construction.site multi-company</field>
+        <field name="model_id" ref="model_construction_site"/>
+        <field name="operation">crud</field>
+        <field name="domain">[('company_id', 'in', company_ids)]</field>
+    </record>
 </odoo>

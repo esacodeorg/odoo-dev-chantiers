@@ -11,6 +11,9 @@
                 <field name="reference"/>
                 <field name="name"/>
                 <field name="partner_id"/>
+                <!-- Vidéo 22 : la colonne Société, seulement en multi-société -->
+                <field name="company_id" groups="base.group_multi_company"
+                       optional="show"/>
                 <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
                 <field name="start_date"/>
                 <field name="surface"/>

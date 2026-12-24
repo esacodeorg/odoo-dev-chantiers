@@ -7,12 +7,17 @@ class ConstructionSite(models.Model):
     # Vidéo 14 : le chatter (suivi, activités, messages)
     _inherit = ['mail.thread', 'mail.activity.mixin']
     _description = 'Construction Site'
+    # Vidéo 22 : Odoo vérifie que les champs check_company sont de la même société que le chantier
+    _check_company_auto = True
 
     name = fields.Char(string='Site Name', required=True)
     # Vidéo 11 : référence automatique (séquence dans data/), tirée dans create depuis la vidéo 12
     reference = fields.Char(string='Reference', copy=False, readonly=True)
     # Vidéo 08 : le client est un contact (Many2one vers res.partner)
-    partner_id = fields.Many2one('res.partner', string='Customer', tracking=True)
+    partner_id = fields.Many2one(
+        'res.partner', string='Customer', tracking=True,
+        check_company=True,  # vidéo 22 : seulement les clients de la société (ou partagés)
+    )
     start_date = fields.Date(string='Start Date', default=fields.Date.today)
     # Vidéo 17 : un responsable interne, l'utilisateur connecté par défaut
     user_id = fields.Many2one(
@@ -45,7 +50,11 @@ class ConstructionSite(models.Model):
     photo = fields.Image(string='Photo', max_width=1024, max_height=1024)
 
     # Montant avec devise : la devise suit la société (champ lié)
-    company_id = fields.Many2one('res.company', string='Company', default=lambda self: self.env.company)
+    # Vidéo 22 : obligatoire, sinon la restriction multi-société cacherait le chantier à tout le monde
+    company_id = fields.Many2one(
+        'res.company', string='Company', required=True, index=True,
+        default=lambda self: self.env.company,
+    )
     currency_id = fields.Many2one(related='company_id.currency_id', string='Currency')
     budget = fields.Monetary(string='Budget', currency_field='currency_id', tracking=True)
 
