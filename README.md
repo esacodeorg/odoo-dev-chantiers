@@ -75,7 +75,7 @@ Chaque vidéo a son étiquette Git : `git checkout video-05` affiche le code tel
 | 21 | Groupes, privilège et droits d'accès Odoo 20 (`ir.access` avec domaine), vérification avec un utilisateur | [docs/21](docs/21-groupes-droits.md) | `video-21` |
 | 22 | Multi-société : restriction par société (`ir.access` sans groupe), `check_company`, vérification avec un utilisateur | [docs/22](docs/22-multi-societe.md) | `video-22` |
 | **Partie 8** | **Les sorties** | | |
-| 23 | Rapport PDF avec QWeb | — | — |
+| 23 | Rapports PDF QWeb : action `ir.actions.report`, modèle avec `external_layout`, tableau des tâches, bouton Imprimer, `print_report_name`, logo de la société | [docs/23](docs/23-rapports-pdf.md) | `video-23` |
 | 24 | Modèles d'email et fichiers de données | — | — |
 | **Partie 9** | **Le web** | | |
 | 25 | Contrôleurs HTTP et portail client | — | — |

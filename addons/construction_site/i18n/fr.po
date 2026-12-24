@@ -17,6 +17,26 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.report_site
+msgid "<strong>Budget</strong>"
+msgstr "<strong>Budget</strong>"
+
+#. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.report_site
+msgid "<strong>Customer</strong>"
+msgstr "<strong>Client</strong>"
+
+#. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.report_site
+msgid "<strong>Site Manager</strong>"
+msgstr "<strong>Responsable</strong>"
+
+#. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.report_site
+msgid "<strong>Start Date</strong>"
+msgstr "<strong>Date de début</strong>"
+
+#. module: construction_site
 #. odoo-python
 #: code:addons/construction_site/wizard/construction_site_cancel.py:0
 msgid "A finished site cannot be cancelled."
@@ -217,6 +237,7 @@ msgstr "Nom d'affichage"
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_construction_site_task__is_done
 #: model:ir.model.fields.selection,name:construction_site.selection__construction_site__state__done
+#: model_terms:ir.ui.view,arch_db:construction_site.report_site
 msgid "Done"
 msgstr "Terminé"
 
@@ -343,8 +364,14 @@ msgstr "Type d'activités à venir"
 
 #. module: construction_site
 #: model:res.groups.privilege,placeholder:construction_site.res_groups_privilege_construction
+#: model_terms:ir.ui.view,arch_db:construction_site.report_site
 msgid "No"
 msgstr "Non"
+
+#. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.report_site
+msgid "No tasks yet."
+msgstr "Aucune tâche pour le moment."
 
 #. module: construction_site
 #: model:ir.model.fields.selection,name:construction_site.selection__construction_site__priority__0
@@ -393,6 +420,11 @@ msgid "Planned work, access, notes..."
 msgstr "Travaux prévus, accès, remarques..."
 
 #. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.construction_site_view_form
+msgid "Print"
+msgstr "Imprimer"
+
+#. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_construction_site__priority
 msgid "Priority"
 msgstr "Priorité"
@@ -417,6 +449,11 @@ msgstr "Motif"
 #: model:ir.model.fields,field_description:construction_site.field_construction_site__reference
 msgid "Reference"
 msgstr "Référence"
+
+#. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.report_site
+msgid "Reference:"
+msgstr "Référence :"
 
 #. module: construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.construction_site_view_form
@@ -449,6 +486,11 @@ msgstr "Responsable"
 #: model:ir.model.fields,field_description:construction_site.field_construction_site__name
 msgid "Site Name"
 msgstr "Nom du chantier"
+
+#. module: construction_site
+#: model:ir.actions.report,name:construction_site.action_report_construction_site
+msgid "Site Sheet"
+msgstr "Fiche chantier"
 
 #. module: construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.construction_site_view_form
@@ -510,6 +552,7 @@ msgstr "Étiquettes"
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_construction_site_task__name
+#: model_terms:ir.ui.view,arch_db:construction_site.report_site
 msgid "Task"
 msgstr "Tâche"
 
@@ -523,6 +566,7 @@ msgstr "Nombre de tâches"
 #: code:addons/construction_site/models/construction_site.py:0
 #: model:ir.model.fields,field_description:construction_site.field_construction_site__task_ids
 #: model_terms:ir.ui.view,arch_db:construction_site.construction_site_view_form
+#: model_terms:ir.ui.view,arch_db:construction_site.report_site
 msgid "Tasks"
 msgstr "Tâches"
 
@@ -575,6 +619,11 @@ msgid "Why are you cancelling?"
 msgstr "Pourquoi annuler ?"
 
 #. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.report_site
+msgid "Yes"
+msgstr "Oui"
+
+#. module: construction_site
 #. odoo-python
 #: code:addons/construction_site/models/construction_site.py:0
 msgid "You cannot change the customer of a finished site."
@@ -585,3 +634,8 @@ msgstr "Impossible de changer le client d'un chantier terminé."
 #: code:addons/construction_site/models/construction_site.py:0
 msgid "You cannot delete a site that has already started."
 msgstr "Impossible de supprimer un chantier déjà démarré."
+
+#. module: construction_site
+#: model:ir.actions.report,print_report_name:construction_site.action_report_construction_site
+msgid "object.name"
+msgstr ""

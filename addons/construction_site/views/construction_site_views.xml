@@ -49,6 +49,9 @@
                             invisible="state not in ('todo', 'in_progress')"/>
                     <button name="action_reset" type="object"
                             string="Reset" invisible="state != 'cancel'"/>
+                    <!-- Vidéo 23 : imprime la fiche chantier (rapport PDF) -->
+                    <button name="%(action_report_construction_site)d"
+                            type="action" string="Print"/>
                     <field name="state" widget="statusbar"
                            statusbar_visible="todo,in_progress,done"/>
                 </header>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vidéo 23 : l'action du rapport, rangée dans le menu Imprimer de la fiche -->
+    <record id="action_report_construction_site"
+            model="ir.actions.report">
+        <field name="name">Site Sheet</field>
+        <field name="model">construction.site</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">construction_site.report_site</field>
+        <!-- nom du fichier quand on imprime un seul chantier -->
+        <field name="print_report_name">object.name</field>
+        <field name="binding_model_id" ref="model_construction_site"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Vidéo 23 : le modèle QWeb, une page par chantier (docs) -->
+    <template id="report_site">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2 t-field="doc.name"/>
+                        <p>Reference: <span t-field="doc.reference"/></p>
+                        <div class="row mb-4">
+                            <div class="col">
+                                <strong>Customer</strong>
+                                <div t-field="doc.partner_id"/>
+                            </div>
+                            <div class="col">
+                                <strong>Site Manager</strong>
+                                <div t-field="doc.user_id"/>
+                            </div>
+                            <div class="col">
+                                <strong>Start Date</strong>
+                                <div t-field="doc.start_date"/>
+                            </div>
+                            <div class="col">
+                                <strong>Budget</strong>
+                                <div t-field="doc.budget"/>
+                            </div>
+                        </div>
+                        <h4>Tasks</h4>
+                        <table t-if="doc.task_ids" class="table">
+                            <tr>
+                                <th>Task</th>
+                                <th class="text-end">Done</th>
+                            </tr>
+                            <tr t-foreach="doc.task_ids" t-as="task">
+                                <!-- jamais de t-field directement sur un td -->
+                                <td><span t-field="task.name"/></td>
+                                <td class="text-end">
+                                    <t t-if="task.is_done">Yes</t>
+                                    <t t-else="">No</t>
+                                </td>
+                            </tr>
+                        </table>
+                        <p t-else="">No tasks yet.</p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
