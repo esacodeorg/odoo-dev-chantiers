@@ -53,6 +53,11 @@ msgid "Activity Type Icon"
 msgstr "Icône de type d'activité"
 
 #. module: construction_site
+#: model:res.groups,name:construction_site.group_construction_manager
+msgid "Administrator"
+msgstr "Administrateur"
+
+#. module: construction_site
 #. odoo-python
 #: code:addons/construction_site/models/construction_site.py:0
 msgid "All tasks must be done before closing the site."
@@ -123,6 +128,7 @@ msgstr "Société"
 
 #. module: construction_site
 #: model:ir.ui.menu,name:construction_site.construction_site_menu_root
+#: model:res.groups.privilege,name:construction_site.res_groups_privilege_construction
 msgid "Construction"
 msgstr "Chantiers"
 
@@ -334,6 +340,11 @@ msgstr "Résumé de l'activité suivante"
 #: model:ir.model.fields,field_description:construction_site.field_construction_site__activity_type_id
 msgid "Next Activity Type"
 msgstr "Type d'activités à venir"
+
+#. module: construction_site
+#: model:res.groups.privilege,placeholder:construction_site.res_groups_privilege_construction
+msgid "No"
+msgstr "Non"
 
 #. module: construction_site
 #: model:ir.model.fields.selection,name:construction_site.selection__construction_site__priority__0
@@ -552,6 +563,11 @@ msgstr "Suivre ses chantiers"
 #: model:ir.model.fields,help:construction_site.field_construction_site__activity_exception_decoration
 msgid "Type of the exception activity on record."
 msgstr "Type d'activité d'exception enregistrée."
+
+#. module: construction_site
+#: model:res.groups,name:construction_site.group_construction_user
+msgid "User: Own Sites"
+msgstr "Utilisateur : ses chantiers"
 
 #. module: construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.construction_site_cancel_view_form

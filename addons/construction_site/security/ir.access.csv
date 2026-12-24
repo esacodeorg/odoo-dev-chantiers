@@ -1,5 +1,5 @@
 id,name,model_id,group_id/id,operation,domain
-access_construction_site_user,construction.site user,construction.site,base.group_user,crud,
-access_construction_site_task_user,construction.site.task user,construction.site.task,base.group_user,crud,
-access_construction_site_tag_user,construction.site.tag user,construction.site.tag,base.group_user,crud,
-access_construction_site_cancel_user,construction.site.cancel user,construction.site.cancel,base.group_user,cru,
+access_construction_site_manager,construction.site manager,construction.site,group_construction_manager,crud,
+access_construction_site_tag_user,construction.site.tag user,construction.site.tag,group_construction_user,r,
+access_construction_site_tag_manager,construction.site.tag manager,construction.site.tag,group_construction_manager,crud,
+access_construction_site_cancel_user,construction.site.cancel user,construction.site.cancel,group_construction_user,cru,

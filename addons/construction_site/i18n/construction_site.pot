@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0-20261215\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 23:28+0000\n"
-"PO-Revision-Date: 2026-12-23 23:28+0000\n"
+"POT-Creation-Date: 2026-12-24 10:23+0000\n"
+"PO-Revision-Date: 2026-12-24 10:23+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -49,6 +49,11 @@ msgstr ""
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_construction_site__activity_type_icon
 msgid "Activity Type Icon"
+msgstr ""
+
+#. module: construction_site
+#: model:res.groups,name:construction_site.group_construction_manager
+msgid "Administrator"
 msgstr ""
 
 #. module: construction_site
@@ -122,6 +127,7 @@ msgstr ""
 
 #. module: construction_site
 #: model:ir.ui.menu,name:construction_site.construction_site_menu_root
+#: model:res.groups.privilege,name:construction_site.res_groups_privilege_construction
 msgid "Construction"
 msgstr ""
 
@@ -332,6 +338,11 @@ msgstr ""
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_construction_site__activity_type_id
 msgid "Next Activity Type"
+msgstr ""
+
+#. module: construction_site
+#: model:res.groups.privilege,placeholder:construction_site.res_groups_privilege_construction
+msgid "No"
 msgstr ""
 
 #. module: construction_site
@@ -550,6 +561,11 @@ msgstr ""
 #. module: construction_site
 #: model:ir.model.fields,help:construction_site.field_construction_site__activity_exception_decoration
 msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: construction_site
+#: model:res.groups,name:construction_site.group_construction_user
+msgid "User: Own Sites"
 msgstr ""
 
 #. module: construction_site

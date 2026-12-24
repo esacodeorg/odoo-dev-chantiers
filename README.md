@@ -72,7 +72,7 @@ Chaque vidéo a son étiquette Git : `git checkout video-05` affiche le code tel
 | 19 | Assistants : TransientModel, fenêtre (target new), menu Actions, bouton type action, garde-fou et message | [docs/19](docs/19-assistants.md) | `video-19` |
 | 20 | Actions serveur, tâches planifiées (`ir.cron`), règles d'automatisation et webhook | [docs/20](docs/20-automatiser.md) | `video-20` |
 | **Partie 7** | **La sécurité** | | |
-| 21 | Groupes et règles d'enregistrement | — | — |
+| 21 | Groupes, privilège et droits d'accès Odoo 20 (`ir.access` avec domaine), vérification avec un utilisateur | [docs/21](docs/21-groupes-droits.md) | `video-21` |
 | 22 | Multi-société | — | — |
 | **Partie 8** | **Les sorties** | | |
 | 23 | Rapport PDF avec QWeb | — | — |
