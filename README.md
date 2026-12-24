@@ -76,7 +76,7 @@ Chaque vidéo a son étiquette Git : `git checkout video-05` affiche le code tel
 | 22 | Multi-société : restriction par société (`ir.access` sans groupe), `check_company`, vérification avec un utilisateur | [docs/22](docs/22-multi-societe.md) | `video-22` |
 | **Partie 8** | **Les sorties** | | |
 | 23 | Rapports PDF QWeb : action `ir.actions.report`, modèle avec `external_layout`, tableau des tâches, bouton Imprimer, `print_report_name`, logo de la société | [docs/23](docs/23-rapports-pdf.md) | `video-23` |
-| 24 | Modèles d'email et fichiers de données | — | — |
+| 24 | Modèles d'e-mail et fichiers de données : `mail.template`, bouton Envoyer par e-mail (`mail.compose.message`), e-mail automatique (`message_post_with_source`), `noupdate` | [docs/24](docs/24-emails.md) | `video-24` |
 | **Partie 9** | **Le web** | | |
 | 25 | Contrôleurs HTTP et portail client | — | — |
 | 26 | L'API externe : lire, créer, modifier, supprimer depuis une autre application (JSON-RPC, XML-RPC, documentation d'API intégrée) | — | — |
@@ -88,7 +88,7 @@ Chaque vidéo a son étiquette Git : `git checkout video-05` affiche le code tel
 | 30 | Tests automatisés | — | — |
 | 31 | Performance de l'ORM | — | — |
 | 32 | Mettre à jour un module : scripts de migration | — | — |
-| 33 | Git, déploiement et publication sur l'App Store | — | — |
+| 33 | Git, déploiement et publication sur l'Odoo Apps Store (apps.odoo.com) | — | — |
 | **Bonus** | | | |
 | B1 | Installer Odoo 20 sans Docker | — | — |
 | B2 | Odoo 17, 18, 20 : ce qui a changé | — | — |

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vidéo 24 : noupdate="1" : créés une seule fois, puis laissés à l'utilisateur -->
+    <data noupdate="1">
+        <!-- envoyé par le bouton Envoyer par e-mail, avec la fiche PDF -->
+        <record id="mail_template_site_sheet" model="mail.template">
+            <field name="name">Site: Send Site Sheet</field>
+            <field name="model_id" ref="model_construction_site"/>
+            <field name="subject">Site Sheet - {{ object.name }}</field>
+            <field name="description">Sends the site sheet</field>
+            <field name="use_default_to" eval="True"/>
+            <field name="body_html" type="html">
+<div>
+    <p>
+        Hello <t t-out="object.partner_id.name or ''"/>,
+        <br/><br/>
+        Here is the sheet of your site
+        <strong t-out="object.name or ''"/>.
+        <br/><br/>
+        Best regards
+    </p>
+</div></field>
+            <field name="report_template_ids"
+                   eval="[(4, ref('action_report_construction_site'))]"/>
+        </record>
+
+        <!-- envoyé automatiquement quand le chantier est terminé -->
+        <record id="mail_template_site_done" model="mail.template">
+            <field name="name">Site: Site Done</field>
+            <field name="model_id" ref="model_construction_site"/>
+            <field name="subject">Site done - {{ object.name }}</field>
+            <field name="description">Sent when the site is done</field>
+            <field name="use_default_to" eval="True"/>
+            <field name="body_html" type="html">
+<div>
+    <p>
+        Hello <t t-out="object.partner_id.name or ''"/>,
+        <br/><br/>
+        Good news: your site
+        <strong t-out="object.name or ''"/> is done.
+        <br/><br/>
+        Best regards
+    </p>
+</div></field>
+        </record>
+    </data>
+</odoo>

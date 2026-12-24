@@ -175,9 +175,34 @@ class ConstructionSite(models.Model):
 
     def action_done(self):
         self.write({'state': 'done'})
+        # Vidéo 24 : prévient le client par e-mail
+        template = self.env.ref(
+            'construction_site.mail_template_site_done')
+        for site in self:
+            site.message_post_with_source(
+                template, subtype_xmlid='mail.mt_comment')
 
     def action_cancel(self):
         self.write({'state': 'cancel'})
 
     def action_reset(self):
         self.write({'state': 'todo'})
+
+    # Vidéo 24 : ouvre la fenêtre d'envoi d'Odoo avec notre modèle d'e-mail
+    def action_send_email(self):
+        self.ensure_one()
+        template = self.env.ref(
+            'construction_site.mail_template_site_sheet')
+        return {
+            'type': 'ir.actions.act_window',
+            'res_model': 'mail.compose.message',
+            'view_mode': 'form',
+            'views': [(False, 'form')],
+            'target': 'new',
+            'context': {
+                'default_model': 'construction.site',
+                'default_res_ids': self.ids,
+                'default_template_id': template.id,
+                'default_composition_mode': 'comment',
+            },
+        }

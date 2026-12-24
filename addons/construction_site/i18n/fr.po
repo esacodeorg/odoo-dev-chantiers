@@ -17,6 +17,56 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: construction_site
+#: model:mail.template,body_html:construction_site.mail_template_site_done
+msgid ""
+"<div>\n"
+"    <p>\n"
+"        Hello <t t-out=\"object.partner_id.name or ''\"></t>,\n"
+"        <br><br>\n"
+"        Good news: your site\n"
+"        <strong t-out=\"object.name or ''\"></strong> is done.\n"
+"        <br><br>\n"
+"        Best regards\n"
+"    </p>\n"
+"</div>"
+msgstr ""
+"<div>\n"
+"    <p>\n"
+"        Bonjour <t t-out=\"object.partner_id.name or ''\"></t>,\n"
+"        <br><br>\n"
+"        Bonne nouvelle : votre chantier\n"
+"        <strong t-out=\"object.name or ''\"></strong> est terminé.\n"
+"        <br><br>\n"
+"        Cordialement\n"
+"    </p>\n"
+"</div>"
+
+#. module: construction_site
+#: model:mail.template,body_html:construction_site.mail_template_site_sheet
+msgid ""
+"<div>\n"
+"    <p>\n"
+"        Hello <t t-out=\"object.partner_id.name or ''\"></t>,\n"
+"        <br><br>\n"
+"        Here is the sheet of your site\n"
+"        <strong t-out=\"object.name or ''\"></strong>.\n"
+"        <br><br>\n"
+"        Best regards\n"
+"    </p>\n"
+"</div>"
+msgstr ""
+"<div>\n"
+"    <p>\n"
+"        Bonjour <t t-out=\"object.partner_id.name or ''\"></t>,\n"
+"        <br><br>\n"
+"        Voici la fiche de votre chantier\n"
+"        <strong t-out=\"object.name or ''\"></strong>.\n"
+"        <br><br>\n"
+"        Cordialement\n"
+"    </p>\n"
+"</div>"
+
+#. module: construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.report_site
 msgid "<strong>Budget</strong>"
 msgstr "<strong>Budget</strong>"
@@ -466,6 +516,21 @@ msgid "Responsible User"
 msgstr "Utilisateur responsable"
 
 #. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.construction_site_view_form
+msgid "Send by Email"
+msgstr "Envoyer par e-mail"
+
+#. module: construction_site
+#: model:mail.template,description:construction_site.mail_template_site_sheet
+msgid "Sends the site sheet"
+msgstr "Envoie la fiche chantier"
+
+#. module: construction_site
+#: model:mail.template,description:construction_site.mail_template_site_done
+msgid "Sent when the site is done"
+msgstr "Envoyé quand le chantier est terminé"
+
+#. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_construction_site_cancel__site_ids
 #: model:ir.model.fields,field_description:construction_site.field_construction_site_task__site_id
 msgid "Site"
@@ -493,9 +558,29 @@ msgid "Site Sheet"
 msgstr "Fiche chantier"
 
 #. module: construction_site
+#: model:mail.template,subject:construction_site.mail_template_site_sheet
+msgid "Site Sheet - {{ object.name }}"
+msgstr "Fiche chantier - {{ object.name }}"
+
+#. module: construction_site
+#: model:mail.template,subject:construction_site.mail_template_site_done
+msgid "Site done - {{ object.name }}"
+msgstr "Chantier terminé - {{ object.name }}"
+
+#. module: construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.construction_site_view_form
 msgid "Site done: the budget is locked."
 msgstr "Chantier terminé : le budget est verrouillé."
+
+#. module: construction_site
+#: model:mail.template,name:construction_site.mail_template_site_sheet
+msgid "Site: Send Site Sheet"
+msgstr "Chantier : Envoyer la fiche"
+
+#. module: construction_site
+#: model:mail.template,name:construction_site.mail_template_site_done
+msgid "Site: Site Done"
+msgstr "Chantier : Chantier terminé"
 
 #. module: construction_site
 #: model:ir.ui.menu,name:construction_site.construction_site_menu_sites
