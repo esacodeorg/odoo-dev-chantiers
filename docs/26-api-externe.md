@@ -52,4 +52,41 @@ XML-RPC et JSON-RPC (`/xmlrpc/2`, `/jsonrpc`) : dépréciés depuis Odoo 19, sup
 - Une durée limitée.
 - La clé dans une variable d'environnement, jamais dans le code ni sur Git.
 
+## 26-4 · Brancher une IA : le serveur MCP
+
+MCP (Model Context Protocol) : la prise standard entre une IA et nos programmes. L'IA parle à un serveur MCP (notre code), qui appelle l'API JSON-2 avec la clé.
+
+L'IA n'entre jamais dans Odoo : elle n'a que les outils qu'on lui donne, avec les droits de la clé.
+
+Voir [`scripts/mcp_chantiers.py`](../scripts/mcp_chantiers.py) :
+
+- `pip install mcp` : en version 2, `FastMCP` s'appelle `MCPServer` (`from mcp.server.mcpserver import MCPServer`).
+- On reprend la fonction `call` ; en cas d'erreur, on lève une exception avec le message d'Odoo, que l'IA peut lire.
+- Un outil = une fonction Python avec `@mcp.tool()` : `list_sites`, `create_site`, `start_site`. Pas d'outil de suppression.
+- L'IA choisit un outil avec son nom, sa description (la docstring) et le type de ses paramètres : descriptions courtes et claires.
+
+Tester sans IA avec l'inspecteur officiel (Node.js 22) :
+
+```
+npx @modelcontextprotocol/inspector -e ODOO_API_KEY=$env:ODOO_API_KEY python scripts/mcp_chantiers.py
+```
+
+Connexion, onglet **Tools**, choisir un outil, **Execute Tool**.
+
+## 26-5 · Parler à Odoo en français
+
+Le fichier [`.mcp.json`](../.mcp.json) à la racine du projet déclare le serveur `chantiers`. La clé n'y est pas écrite : `${ODOO_API_KEY}` est lue dans la variable d'environnement.
+
+```
+claude -p "Quels chantiers sont en cours ?" --mcp-config .mcp.json `
+  --allowedTools mcp__chantiers__list_sites
+```
+
+- Claude choisit l'outil, Odoo répond, Claude met en forme.
+- `--allowedTools` : on autorise les outils un par un (dans une session interactive, Claude demande la permission).
+- Une demande sans outil correspondant (« supprime le chantier… ») est refusée : pas d'outil, pas d'action. Et Odoo vérifie toujours les droits de la clé et nos règles.
+- Grâce au `context` `lang` de `call`, les textes créés (activité « Planifier la visite du chantier ») sont en français.
+
+Bonnes pratiques pour une IA branchée à Odoo : un utilisateur dédié, une clé en lecture seule pour un assistant qui consulte, peu d'outils précis (jamais un outil qui appelle n'importe quelle méthode), et les outils autorisés un par un.
+
 Module inchangé : rien à traduire.

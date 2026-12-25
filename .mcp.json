@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "chantiers": {
+      "command": "python",
+      "args": ["scripts/mcp_chantiers.py"],
+      "env": {"ODOO_API_KEY": "${ODOO_API_KEY}"}
+    }
+  }
+}
