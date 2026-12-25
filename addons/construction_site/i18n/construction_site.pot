@@ -203,6 +203,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:construction_site.field_res_users__site_ids
 #: model:ir.module.module,shortdesc:base.module_construction_site
 #: model_terms:ir.ui.view,arch_db:construction_site.view_partner_form_construction
+#: model:portal.entry,name:construction_site.portal_sites
 msgid "Construction Sites"
 msgstr ""
 
@@ -267,6 +268,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:construction_site.field_construction_site_task__is_done
 #: model:ir.model.fields.selection,name:construction_site.selection__construction_site__state__done
 #: model_terms:ir.ui.view,arch_db:construction_site.report_site
+#: model_terms:ir.ui.view,arch_db:construction_site.portal_my_site
 msgid "Done"
 msgstr ""
 
@@ -460,6 +462,7 @@ msgstr ""
 
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_construction_site__progress
+#: model_terms:ir.ui.view,arch_db:construction_site.portal_my_sites
 msgid "Progress"
 msgstr ""
 
@@ -512,6 +515,7 @@ msgstr ""
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_construction_site_cancel__site_ids
 #: model:ir.model.fields,field_description:construction_site.field_construction_site_task__site_id
+#: model_terms:ir.ui.view,arch_db:construction_site.portal_my_sites
 msgid "Site"
 msgstr ""
 
@@ -564,6 +568,8 @@ msgstr ""
 #. module: construction_site
 #: model:ir.ui.menu,name:construction_site.construction_site_menu_sites
 #: model_terms:ir.ui.view,arch_db:construction_site.view_partner_form_construction
+#: model_terms:ir.ui.view,arch_db:construction_site.portal_breadcrumbs
+#: model_terms:ir.ui.view,arch_db:construction_site.portal_my_sites
 msgid "Sites"
 msgstr ""
 
@@ -575,6 +581,7 @@ msgstr ""
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_construction_site__start_date
 #: model_terms:ir.ui.view,arch_db:construction_site.construction_site_view_search
+#: model_terms:ir.ui.view,arch_db:construction_site.portal_my_sites
 msgid "Start Date"
 msgstr ""
 
@@ -597,6 +604,7 @@ msgstr ""
 #. module: construction_site
 #: model:ir.model.fields,field_description:construction_site.field_construction_site__state
 #: model_terms:ir.ui.view,arch_db:construction_site.construction_site_view_search
+#: model_terms:ir.ui.view,arch_db:construction_site.portal_my_sites
 msgid "Status"
 msgstr ""
 
@@ -631,6 +639,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:construction_site.field_construction_site__task_ids
 #: model_terms:ir.ui.view,arch_db:construction_site.construction_site_view_form
 #: model_terms:ir.ui.view,arch_db:construction_site.report_site
+#: model_terms:ir.ui.view,arch_db:construction_site.portal_my_site
 msgid "Tasks"
 msgstr ""
 
@@ -702,4 +711,24 @@ msgstr ""
 #. module: construction_site
 #: model:ir.actions.report,print_report_name:construction_site.action_report_construction_site
 msgid "object.name"
+msgstr ""
+
+#. module: construction_site
+#: model:portal.entry,description:construction_site.portal_sites
+msgid "Follow the progress of your sites"
+msgstr ""
+
+#. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.portal_my_sites
+msgid "There are no sites."
+msgstr ""
+
+#. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.portal_my_site
+msgid "Start Date:"
+msgstr ""
+
+#. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.portal_my_site
+msgid "Download the site sheet"
 msgstr ""

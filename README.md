@@ -78,7 +78,7 @@ Chaque vidéo a son étiquette Git : `git checkout video-05` affiche le code tel
 | 23 | Rapports PDF QWeb : action `ir.actions.report`, modèle avec `external_layout`, tableau des tâches, bouton Imprimer, `print_report_name`, logo de la société | [docs/23](docs/23-rapports-pdf.md) | `video-23` |
 | 24 | Modèles d'e-mail et fichiers de données : `mail.template`, bouton Envoyer par e-mail (`mail.compose.message`), e-mail automatique (`message_post_with_source`), `noupdate` | [docs/24](docs/24-emails.md) | `video-24` |
 | **Partie 9** | **Le web** | | |
-| 25 | Contrôleurs HTTP et portail client | — | — |
+| 25 | Contrôleurs HTTP et portail client : `http.route`, `CustomerPortal`, carte `portal.entry`, `portal.mixin`, fiche et PDF dans le portail | [docs/25](docs/25-portail.md) | `video-25` |
 | 26 | L'API externe : lire, créer, modifier, supprimer depuis une autre application (JSON-RPC, XML-RPC, documentation d'API intégrée) | — | — |
 | **Partie 10** | **Le front-end** | | |
 | 27 | OWL : premier composant | — | — |

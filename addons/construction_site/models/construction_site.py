@@ -5,7 +5,7 @@ from odoo.exceptions import UserError, ValidationError
 class ConstructionSite(models.Model):
     _name = 'construction.site'
     # Vidéo 14 : le chatter (suivi, activités, messages)
-    _inherit = ['mail.thread', 'mail.activity.mixin']
+    _inherit = ['portal.mixin', 'mail.thread', 'mail.activity.mixin']
     _description = 'Construction Site'
     # Vidéo 22 : Odoo vérifie que les champs check_company sont de la même société que le chantier
     _check_company_auto = True
@@ -104,6 +104,17 @@ class ConstructionSite(models.Model):
             }
 
     # Vidéo 10 : nom affiché, « Villa Cocody (Mme Kouassi) »
+    # Vidéo 25 : adresse de la fiche dans le portail (portal.mixin)
+    def _compute_access_url(self):
+        super()._compute_access_url()
+        for site in self:
+            site.access_url = f'/my/sites/{site.id}'
+
+    # Vidéo 25 : nom du PDF téléchargé depuis le portail
+    def _get_report_base_filename(self):
+        self.ensure_one()
+        return self.name
+
     @api.depends('name', 'partner_id.name')
     def _compute_display_name(self):
         for site in self:

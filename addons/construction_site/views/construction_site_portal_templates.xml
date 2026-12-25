@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vidéo 25 : fil d'Ariane, liste et fiche des chantiers dans le portail -->
+    <template id="portal_breadcrumbs" name="Portal: Sites"
+              inherit_id="portal.portal_breadcrumbs">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]"
+               position="inside">
+            <li t-if="page_name == 'site' and site"
+                class="breadcrumb-item">
+                <a href="/my/sites">Sites</a>
+            </li>
+            <li t-elif="page_name == 'site'"
+                class="breadcrumb-item active">Sites</li>
+            <li t-if="page_name == 'site' and site"
+                class="breadcrumb-item active">
+                <t t-out="site.name"/>
+            </li>
+        </xpath>
+    </template>
+
+    <template id="portal_my_sites" name="My Sites">
+        <t t-call="portal.portal_layout">
+            <t t-call="portal.portal_searchbar" title.translate="Sites"/>
+            <div t-if="not sites" class="alert alert-warning">
+                There are no sites.
+            </div>
+            <t t-if="sites" t-call="portal.portal_table">
+                <thead>
+                    <tr>
+                        <th>Site</th>
+                        <th>Start Date</th>
+                        <th>Status</th>
+                        <th class="text-end">Progress</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr t-foreach="sites" t-as="site">
+                        <td>
+                            <a t-att-href="site.get_portal_url()">
+                                <span t-field="site.name"/>
+                            </a>
+                        </td>
+                        <td><span t-field="site.start_date"/></td>
+                        <td><span t-field="site.state"/></td>
+                        <td class="text-end">
+                            <t t-out="round(site.progress)"/> %
+                        </td>
+                    </tr>
+                </tbody>
+            </t>
+        </t>
+    </template>
+
+    <template id="portal_my_site" name="My Site">
+        <t t-call="portal.portal_layout">
+            <h3 class="mt-3"><span t-field="site.name"/></h3>
+            <p>
+                <span t-field="site.reference"/> -
+                <span t-field="site.state"/>
+            </p>
+            <p>Start Date: <span t-field="site.start_date"/></p>
+            <div class="progress mb-3" style="height: 24px;">
+                <div class="progress-bar"
+                     t-attf-style="width: {{ site.progress }}%;">
+                    <t t-out="round(site.progress)"/> %
+                </div>
+            </div>
+            <h5>Tasks</h5>
+            <ul>
+                <li t-foreach="site.task_ids" t-as="task">
+                    <span t-field="task.name"/>
+                    <span t-if="task.is_done"
+                          class="badge text-bg-success">Done</span>
+                </li>
+            </ul>
+            <a class="btn btn-primary"
+               t-att-href="site.get_portal_url(
+                   report_type='pdf', download=True)">
+                Download the site sheet
+            </a>
+        </t>
+    </template>
+</odoo>
