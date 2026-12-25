@@ -111,7 +111,32 @@ Voir [`scripts/new_site.json`](../scripts/new_site.json). Pour faire évoluer le
 
 Laquelle choisir ? JSON-2 pour nos propres scripts (tout le modèle, rien à coder) ; notre API pour un partenaire ou une application mobile (contrat simple et stable, plusieurs étapes en une transaction).
 
-## 26-7 · Pourquoi MCP ?
+## 26-7 · Tester son API : Postman et les autres
+
+curl est précis et parfait pour automatiser ; pour explorer une API, un client graphique est plus confortable (méthode, adresse, en-têtes et corps dans des onglets, réponse mise en forme).
+
+**Postman** : importer les deux fichiers de [`scripts/postman/`](../scripts/postman/) (bouton **Import**) :
+
+- `Chantiers API.postman_collection.json` : 4 requêtes (liste, chantier 1, création, erreur « client inconnu ») ;
+- `Odoo local.postman_environment.json` : `base_url`, `db` et `api_key` (vide : y coller une clé de test, marquée comme sensible).
+
+Choisir l'environnement **Odoo local** en haut à droite, puis **Send**. Les requêtes utilisent `{{base_url}}`, `{{db}}` et `{{api_key}}`.
+
+La clé : la garder en valeur **locale** (elle reste sur le poste) ; une valeur **partagée** est synchronisée avec le cloud de Postman et visible par l'équipe. Jamais de clé de production.
+
+Les autres, qui donneraient exactement la même chose (c'est Odoo qui répond) :
+
+| Outil | Pour |
+|---|---|
+| curl | scripts, automatisation |
+| [Postman](https://www.postman.com/) | le plus répandu, travail en équipe (avec un compte) |
+| [Bruno](https://www.usebruno.com/) | open source, sans compte, collections en fichiers dans Git |
+| [Insomnia](https://insomnia.rest/) | client graphique de Kong |
+| [REST Client](https://marketplace.visualstudio.com/items?itemName=humao.rest-client) | rester dans VS Code : [`scripts/api.http`](../scripts/api.http), clic sur **Send Request** |
+
+Pour REST Client, la clé est lue dans la variable d'environnement `ODOO_API_KEY` (`{{$processEnv ODOO_API_KEY}}`) : lancer VS Code depuis un terminal où elle est définie.
+
+## 26-8 · Pourquoi MCP ?
 
 - Une API est faite pour un développeur : il lit la documentation et écrit le code à l'avance. Une IA découvre sur le moment ce qu'elle peut faire : MCP (Model Context Protocol) lui donne une liste d'outils, chacun avec un nom, une description et ses paramètres. MCP ne remplace pas l'API : le serveur MCP l'utilise.
 - Le client (l'IA) demande la liste des outils, choisit un outil, demande la permission, le serveur appelle Odoo avec la clé, l'IA répond. Standard ouvert lancé par Anthropic fin 2024 : le même serveur marche avec plusieurs clients.
@@ -119,7 +144,7 @@ Laquelle choisir ? JSON-2 pour nos propres scripts (tout le modèle, rien à cod
 - Community : pas de serveur MCP fourni. L'Apps Store propose de nombreux modules MCP (souvent payants), en général généralistes : toute la base devient des outils, parfois jusqu'à supprimer ou appeler n'importe quelle méthode. Avant d'installer : l'éditeur, le code, et les droits de la clé.
 - Généraliste pour explorer ou pour un administrateur ; spécialisé (quelques outils précis) pour une équipe ou un client. Toujours une clé avec peu de droits.
 
-## 26-8 · Brancher une IA : le serveur MCP
+## 26-9 · Brancher une IA : le serveur MCP
 
 MCP (Model Context Protocol) : la prise standard entre une IA et nos programmes. L'IA parle à un serveur MCP (notre code), qui appelle l'API JSON-2 avec la clé.
 
@@ -140,7 +165,7 @@ npx @modelcontextprotocol/inspector -e ODOO_API_KEY=$env:ODOO_API_KEY python scr
 
 Connexion, onglet **Tools**, choisir un outil, **Execute Tool**.
 
-## 26-9 · Parler à Odoo en français
+## 26-10 · Parler à Odoo en français
 
 Le fichier [`.mcp.json`](../.mcp.json) à la racine du projet déclare le serveur `chantiers`. La clé n'y est pas écrite : `${ODOO_API_KEY}` est lue dans la variable d'environnement.
 

@@ -1,0 +1,139 @@
+{
+  "info": {
+    "name": "Chantiers API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Liste des chantiers",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "bearer {{api_key}}"
+          },
+          {
+            "key": "X-Odoo-Database",
+            "value": "{{db}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/sites",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "sites"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Un chantier",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "bearer {{api_key}}"
+          },
+          {
+            "key": "X-Odoo-Database",
+            "value": "{{db}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/sites/1",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "sites",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Créer un chantier",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "bearer {{api_key}}"
+          },
+          {
+            "key": "X-Odoo-Database",
+            "value": "{{db}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/sites",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "sites"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Villa Jacqueville\",\n  \"customer\": \"Kouassi\",\n  \"start_date\": \"2027-05-01\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Erreur : client inconnu",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "bearer {{api_key}}"
+          },
+          {
+            "key": "X-Odoo-Database",
+            "value": "{{db}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/sites",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "sites"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Villa Jacqueville\",\n  \"customer\": \"Inconnu\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

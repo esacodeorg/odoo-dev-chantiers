@@ -1,0 +1,15 @@
+@base = http://localhost:8069
+@key = {{$processEnv ODOO_API_KEY}}
+
+### Liste des chantiers
+GET {{base}}/api/sites
+Authorization: bearer {{key}}
+X-Odoo-Database: chantiers05
+
+### Créer un chantier
+POST {{base}}/api/sites
+Authorization: bearer {{key}}
+X-Odoo-Database: chantiers05
+Content-Type: application/json
+
+{"name": "Villa Jacqueville", "customer": "Kouassi"}
