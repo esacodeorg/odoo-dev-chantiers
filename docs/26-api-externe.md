@@ -150,6 +150,16 @@ MCP (Model Context Protocol) : la prise standard entre une IA et nos programmes.
 
 L'IA n'entre jamais dans Odoo : elle n'a que les outils qu'on lui donne, avec les droits de la clé.
 
+La logique, côté code :
+
+1. L'application d'IA (le client) lance notre script et lui parle par l'entrée et la sortie standard (stdio).
+2. `tools/list` : le serveur renvoie, pour chaque outil, son nom, sa description et ses paramètres, tirés de la fonction Python (nom, docstring, annotations de type).
+3. `tools/call` : l'IA choisit un outil et envoie les arguments ; notre fonction s'exécute, appelle Odoo par JSON-2 et renvoie le résultat en JSON.
+
+Trois morceaux dans le code : `mcp = MCPServer(...)`, `@mcp.tool()` sur chaque fonction, `mcp.run()`.
+
+Le serveur est un script externe (`scripts/`), pas une partie du module : Odoo ne change pas, le script lui parle par l'API avec une clé. Au besoin, on peut en faire un module Odoo qui expose MCP en HTTP, comme le font plusieurs modules de l'Apps Store.
+
 Voir [`scripts/mcp_chantiers.py`](../scripts/mcp_chantiers.py) :
 
 - `pip install mcp` : en version 2, `FastMCP` s'appelle `MCPServer` (`from mcp.server.mcpserver import MCPServer`).
@@ -163,7 +173,7 @@ Tester sans IA avec l'inspecteur officiel (Node.js 22) :
 npx @modelcontextprotocol/inspector -e ODOO_API_KEY=$env:ODOO_API_KEY python scripts/mcp_chantiers.py
 ```
 
-Connexion, onglet **Tools**, choisir un outil, **Execute Tool**.
+Connexion, onglet **Tools**, choisir un outil, **Execute Tool** : la liste des résultats s'affiche dans **Results**.
 
 ## 26-10 · Parler à Odoo en français
 

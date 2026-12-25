@@ -89,6 +89,7 @@ Chaque vidéo a son étiquette Git : `git checkout video-05` affiche le code tel
 | 31 | Performance de l'ORM | — | — |
 | 32 | Mettre à jour un module : scripts de migration | — | — |
 | 33 | Git, déploiement et publication sur l'Odoo Apps Store (apps.odoo.com) | — | — |
+| 34 | Le site web : layout de base, en-tête et pied de page par héritage, bloc de construction, thème SCSS, page publique | — | — |
 | **Bonus** | | | |
 | B1 | Installer Odoo 20 sans Docker | — | — |
 | B2 | Odoo 17, 18, 20 : ce qui a changé | — | — |
