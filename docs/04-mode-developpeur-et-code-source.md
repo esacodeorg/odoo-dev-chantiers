@@ -39,7 +39,7 @@ En mode développeur, un petit **?** apparaît à côté de chaque étiquette. L
 docker compose exec odoo ls /usr/lib/python3/dist-packages/odoo/addons | head
 ```
 
-## La documentation d'API intégrée (nouveau dans Odoo 20)
+## La documentation d'API intégrée (depuis Odoo 19)
 
 Ouvrir `http://localhost:8069/doc` : chaque modèle, ses champs et ses méthodes (`search_read`, `create`, `write`…), avec la route JSON correspondante (`/json/2/sale.order/search_read`). Le bouton **Run** exécute un appel d'essai ; il demande une **clé d'API** (Préférences de l'utilisateur → Sécurité du compte). On y reviendra dans la vidéo sur l'API externe.
 
