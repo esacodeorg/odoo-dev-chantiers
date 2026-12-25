@@ -83,13 +83,13 @@ Chaque vidéo a son étiquette Git : `git checkout video-05` affiche le code tel
 | **Partie 10** | **Le front-end** | | |
 | 27 | OWL : premier composant | — | — |
 | 28 | Widget de champ personnalisé, assets | — | — |
+| 29 | Le site web : layout de base, en-tête et pied de page par héritage, bloc de construction, thème SCSS, page publique | — | — |
 | **Partie 11** | **Qualité et production** | | |
-| 29 | Lire une erreur et déboguer | — | — |
-| 30 | Tests automatisés | — | — |
-| 31 | Performance de l'ORM | — | — |
-| 32 | Mettre à jour un module : scripts de migration | — | — |
-| 33 | Git, déploiement et publication sur l'Odoo Apps Store (apps.odoo.com) | — | — |
-| 34 | Le site web : layout de base, en-tête et pied de page par héritage, bloc de construction, thème SCSS, page publique | — | — |
+| 30 | Lire une erreur et déboguer | — | — |
+| 31 | Tests automatisés | — | — |
+| 32 | Performance de l'ORM | — | — |
+| 33 | Mettre à jour un module : scripts de migration | — | — |
+| 34 | Git, déploiement et publication sur l'Odoo Apps Store (apps.odoo.com) | — | — |
 | **Bonus** | | | |
 | B1 | Installer Odoo 20 sans Docker | — | — |
 | B2 | Odoo 17, 18, 20 : ce qui a changé | — | — |
