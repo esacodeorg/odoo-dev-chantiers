@@ -753,3 +753,21 @@ msgstr "Date de début :"
 #: model_terms:ir.ui.view,arch_db:construction_site.portal_my_site
 msgid "Download the site sheet"
 msgstr "Télécharger la fiche chantier"
+
+#. module: construction_site
+#. odoo-python
+#: code:addons/construction_site/controllers/api.py:0
+msgid "Site not found: %s"
+msgstr "Chantier introuvable : %s"
+
+#. module: construction_site
+#. odoo-python
+#: code:addons/construction_site/controllers/api.py:0
+msgid "The name and the customer are required."
+msgstr "Le nom et le client sont obligatoires."
+
+#. module: construction_site
+#. odoo-python
+#: code:addons/construction_site/controllers/api.py:0
+msgid "Customer not found: %s"
+msgstr "Client introuvable : %s"

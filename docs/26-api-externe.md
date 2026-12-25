@@ -1,6 +1,17 @@
-# 26 · L'API externe (JSON-2)
+# 26 · L'API externe : JSON-2, notre propre API et MCP
 
-Objectif : une autre application (site web, appli mobile, script) lit, crée et modifie nos chantiers, sans passer par l'interface.
+Objectif : une autre application (site web, appli mobile, script, IA) lit, crée et modifie nos chantiers, sans passer par l'interface.
+
+## 26-1 · Les façons de parler à Odoo
+
+| API | Depuis | Points forts | Limites |
+|---|---|---|---|
+| XML-RPC (`/xmlrpc/2`) et JSON-RPC (`/jsonrpc`) | les débuts (OpenERP) | presque tous les langages | base, identifiant et mot de passe à chaque appel ; dépréciées depuis Odoo 19, service `db` retiré en Odoo 20, `common` et `object` supprimés en Odoo 22 (automne 2028) |
+| JSON-2 (`/json/2/<modèle>/<méthode>`) | Odoo 19 | une clé API, du JSON simple | une transaction par appel ; sur Odoo Online, réservée au plan Custom (selon la documentation) |
+| Notre propre API (contrôleur) | — | nos adresses, notre format, plusieurs étapes en une transaction | à coder et à maintenir |
+| MCP | — | une IA découvre nos outils | à bien sécuriser |
+
+Documentation officielle : [External RPC API](https://www.odoo.com/documentation/20.0/developer/reference/external_rpc_api.html), [External JSON-2 API](https://www.odoo.com/documentation/20.0/developer/reference/external_api.html). Les contrôleurs `@route(type='jsonrpc')` ne sont pas concernés par la dépréciation.
 
 Référence dans Odoo : `rpc/controllers/json2.py` (la route `/json/2/<model>/<method>`).
 
@@ -13,7 +24,7 @@ Référence dans Odoo : `rpc/controllers/json2.py` (la route `/json/2/<model>/<m
 
 Notre modèle `construction.site` est accessible tout de suite : rien à coder dans le module.
 
-## 26-1 · L'API JSON-2 et la clé API
+## 26-2 · L'API JSON-2 et la clé API
 
 - Une adresse par modèle et par méthode : `POST /json/2/construction.site/search_read`, avec les paramètres en JSON.
 - `auth='bearer'` : on entre avec une clé API, dans l'en-tête `Authorization: bearer <clé>`.
@@ -24,7 +35,7 @@ Créer la clé : Mes préférences › Sécurité › **Create API Key** (mot de
 
 `/doc` : choisir un modèle, filtrer par module, coller la clé (icône clé), puis **Run** sur une méthode.
 
-## 26-2 · Un script Python
+## 26-3 · Un script Python
 
 Voir [`scripts/sites_api.py`](../scripts/sites_api.py) : une fonction `call(model, method, **params)` basée sur `requests.post`.
 
@@ -36,7 +47,7 @@ L'API passe par l'ORM : notre `create` (référence, activité) et le suivi du c
 
 **Piège :** sans `context` contenant `lang`, les textes créés par Odoo sont en anglais (« Plan the site visit »).
 
-## 26-3 · Nos méthodes, les erreurs et les droits
+## 26-4 · Nos méthodes, les erreurs et les droits
 
 - Nos méthodes publiques s'appellent pareil : `action_start` avec `ids=[...]`.
 - `context={"lang": "fr_FR"}` : messages et textes en français.
@@ -52,7 +63,63 @@ XML-RPC et JSON-RPC (`/xmlrpc/2`, `/jsonrpc`) : dépréciés depuis Odoo 19, sup
 - Une durée limitée.
 - La clé dans une variable d'environnement, jamais dans le code ni sur Git.
 
-## 26-4 · Brancher une IA : le serveur MCP
+## 26-5 · Notre propre API : lire
+
+Pourquoi, alors que JSON-2 existe ? Avec JSON-2, l'autre application doit connaître l'intérieur d'Odoo (`construction.site`, `partner_id`, les domaines) : si on renomme un champ, son code casse. Notre API lui donne un contrat simple : `/api/sites`, avec des noms clairs (`customer`), et seulement ce qu'on veut montrer.
+
+Voir [`controllers/api.py`](../addons/construction_site/controllers/api.py) :
+
+- `type='json2'` : Odoo lit le corps en JSON et renvoie le résultat en JSON, erreurs comprises (avec leur code). Pas encore dans la documentation des contrôleurs, mais c'est le type de la route JSON-2 elle-même (`rpc/controllers/json2.py`, `odoo/http/dispatcher.py`).
+- `auth='bearer'` + `bearer_scope='rpc'` : une clé API dans l'en-tête `Authorization` ; sans en-tête, la session du navigateur (quand on tape l'adresse soi-même). `bearer_scope` est obligatoire avec `bearer`.
+- `_site_data` : notre format (`or None` : `null` plutôt que `false`).
+- `NotFound` : erreur 404, avec un message traduisible (`request.env._`).
+
+```
+GET /api/sites        → la liste
+GET /api/sites/1      → un chantier
+GET /api/sites/999    → 404 « Chantier introuvable : 999 »
+```
+
+Sans session ni clé (fenêtre privée) : 401, Odoo demande une clé API. Pas de page de connexion : c'est une API.
+
+```
+curl.exe http://localhost:8069/api/sites/1 `
+  -H "Authorization: bearer $env:ODOO_API_KEY" `
+  -H "X-Odoo-Database: chantiers05"
+```
+
+Python modifié : redémarrer, puis mettre à niveau. Nouveau texte traduit : « Site not found ».
+
+## 26-6 · Notre API : créer, et les erreurs
+
+- `POST /api/sites` : les paramètres arrivent du corps JSON (`name`, `customer`, `start_date`).
+- `BadRequest` (400) si le nom ou le client manque, `NotFound` (404) si le client est introuvable.
+- `request.make_json_response(..., status=201)` : le code 201 « Created ».
+- Chercher le client et créer le chantier : un seul appel, donc une seule transaction (avec JSON-2, il faudrait deux appels).
+- Un JSON mal écrit : 400, sans une ligne de notre part (c'est le dispatcher `json2`).
+- `request.env` porte les droits de l'utilisateur de la clé : la clé d'un client du portail ne voit que ses chantiers, et reçoit 403 sur les autres.
+
+```
+curl.exe -i -X POST http://localhost:8069/api/sites `
+  -H "Authorization: bearer $env:ODOO_API_KEY" `
+  -H "Content-Type: application/json" `
+  -H "X-Odoo-Database: chantiers05" `
+  -d "@scripts/new_site.json"
+```
+
+Voir [`scripts/new_site.json`](../scripts/new_site.json). Pour faire évoluer le contrat sans rien casser : une version dans l'adresse (`/api/v1/sites`).
+
+Laquelle choisir ? JSON-2 pour nos propres scripts (tout le modèle, rien à coder) ; notre API pour un partenaire ou une application mobile (contrat simple et stable, plusieurs étapes en une transaction).
+
+## 26-7 · Pourquoi MCP ?
+
+- Une API est faite pour un développeur : il lit la documentation et écrit le code à l'avance. Une IA découvre sur le moment ce qu'elle peut faire : MCP (Model Context Protocol) lui donne une liste d'outils, chacun avec un nom, une description et ses paramètres. MCP ne remplace pas l'API : le serveur MCP l'utilise.
+- Le client (l'IA) demande la liste des outils, choisit un outil, demande la permission, le serveur appelle Odoo avec la clé, l'IA répond. Standard ouvert lancé par Anthropic fin 2024 : le même serveur marche avec plusieurs clients.
+- Odoo 20 Enterprise : un serveur MCP officiel dans l'application IA, à l'adresse `<base>/mcp`, avec une clé de type MCP ; les outils sont des actions serveur (case « Available in MCP »). Voir [AI MCP server](https://www.odoo.com/documentation/20.0/applications/productivity/ai/mcp_server.html). Non testé ici (licence Enterprise).
+- Community : pas de serveur MCP fourni. L'Apps Store propose de nombreux modules MCP (souvent payants), en général généralistes : toute la base devient des outils, parfois jusqu'à supprimer ou appeler n'importe quelle méthode. Avant d'installer : l'éditeur, le code, et les droits de la clé.
+- Généraliste pour explorer ou pour un administrateur ; spécialisé (quelques outils précis) pour une équipe ou un client. Toujours une clé avec peu de droits.
+
+## 26-8 · Brancher une IA : le serveur MCP
 
 MCP (Model Context Protocol) : la prise standard entre une IA et nos programmes. L'IA parle à un serveur MCP (notre code), qui appelle l'API JSON-2 avec la clé.
 
@@ -73,7 +140,7 @@ npx @modelcontextprotocol/inspector -e ODOO_API_KEY=$env:ODOO_API_KEY python scr
 
 Connexion, onglet **Tools**, choisir un outil, **Execute Tool**.
 
-## 26-5 · Parler à Odoo en français
+## 26-9 · Parler à Odoo en français
 
 Le fichier [`.mcp.json`](../.mcp.json) à la racine du projet déclare le serveur `chantiers`. La clé n'y est pas écrite : `${ODOO_API_KEY}` est lue dans la variable d'environnement.
 

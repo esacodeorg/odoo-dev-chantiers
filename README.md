@@ -79,7 +79,7 @@ Chaque vidéo a son étiquette Git : `git checkout video-05` affiche le code tel
 | 24 | Modèles d'e-mail et fichiers de données : `mail.template`, bouton Envoyer par e-mail (`mail.compose.message`), e-mail automatique (`message_post_with_source`), `noupdate` | [docs/24](docs/24-emails.md) | `video-24` |
 | **Partie 9** | **Le web** | | |
 | 25 | Contrôleurs HTTP et portail client : `http.route`, `CustomerPortal`, carte `portal.entry`, `portal.mixin`, fiche et PDF dans le portail | [docs/25](docs/25-portail.md) | `video-25` |
-| 26 | L'API externe JSON-2 : clé API, page `/doc`, script Python (`search_read`, `create`, `write`, nos méthodes), erreurs et droits ; brancher une IA avec un serveur MCP | [docs/26](docs/26-api-externe.md) | `video-26`, `video-26-mcp` |
+| 26 | L'API externe : les façons de parler à Odoo, JSON-2 (clé API, `/doc`, script Python, erreurs et droits), notre propre API (`/api/sites`, `type='json2'`, `auth='bearer'`), pourquoi MCP, serveur MCP et Claude | [docs/26](docs/26-api-externe.md) | `video-26`, `video-26-api`, `video-26-mcp` |
 | **Partie 10** | **Le front-end** | | |
 | 27 | OWL : premier composant | — | — |
 | 28 | Widget de champ personnalisé, assets | — | — |
