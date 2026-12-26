@@ -82,14 +82,15 @@ Chaque vidéo a son étiquette Git : `git checkout video-05` affiche le code tel
 | 26 | L'API externe : les façons de parler à Odoo, JSON-2 (clé API, `/doc`, script Python, erreurs et droits), notre propre API (`/api/sites`, `type='json2'`, `auth='bearer'`), la tester avec Postman, Bruno ou REST Client, pourquoi MCP, serveur MCP et Claude | [docs/26](docs/26-api-externe.md) | `video-26`, `video-26-api`, `video-26-mcp` |
 | **Partie 10** | **Le front-end** | | |
 | 27 | OWL : premier composant : action client, `Component` et template, assets, `useService("orm")`, `formattedReadGroup`, `proxy`, `onWillStart`, `doAction`, couleurs et graphique (`useChart`, Chart.js) ; pièges OWL 2 → OWL 3 | [docs/27](docs/27-owl.md) | `video-27`, `video-27-4` |
-| 28 | Widget de champ personnalisé, assets | — | — |
+| 28 | Widgets de champ : lire `badge` et `priority`, écrire le nôtre (`standardFieldProps`, registre `fields`, SCSS), le rendre modifiable (`record.update`, `props.readonly`) et lui donner une option (`extractProps`) | [docs/28](docs/28-widgets.md) | `video-28` |
 | 29 | Le site web : layout de base, en-tête et pied de page par héritage, bloc de construction, thème SCSS, page publique | — | — |
 | **Partie 11** | **Qualité et production** | | |
-| 30 | Lire une erreur et déboguer | — | — |
-| 31 | Tests automatisés | — | — |
-| 32 | Performance de l'ORM | — | — |
-| 33 | Mettre à jour un module : scripts de migration | — | — |
-| 34 | Git, déploiement et publication sur l'Odoo Apps Store (apps.odoo.com) | — | — |
+| 30 | Ranger le projet comme Odoo : un fichier de menus, une vue et un fichier Python par modèle, manifeste et conventions | — | — |
+| 31 | Lire une erreur et déboguer | — | — |
+| 32 | Tests automatisés | — | — |
+| 33 | Performance de l'ORM | — | — |
+| 34 | Mettre à jour un module : scripts de migration | — | — |
+| 35 | Git, déploiement et publication sur l'Odoo Apps Store (apps.odoo.com) | — | — |
 | **Bonus** | | | |
 | B1 | Installer Odoo 20 sans Docker | — | — |
 | B2 | Odoo 17, 18, 20 : ce qui a changé | — | — |

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+    <t t-name="construction_site.FloorField">
+        <div class="o_floor_field d-flex align-items-end gap-2">
+            <div class="o_floor_building">
+                <div class="o_floor_roof"/>
+                <div class="o_floor" t-foreach="this.floors" t-as="floor"
+                     t-key="floor"/>
+            </div>
+            <span class="fw-bold" t-out="this.value"/>
+            <!-- boutons seulement si le champ est modifiable -->
+            <t t-if="!this.props.readonly">
+                <button class="btn btn-sm btn-secondary"
+                        t-on-click="() => this.change(-1)">-</button>
+                <button class="btn btn-sm btn-secondary"
+                        t-on-click="() => this.change(1)">+</button>
+            </t>
+        </div>
+    </t>
+</templates>

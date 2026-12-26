@@ -17,6 +17,8 @@
                 <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
                 <field name="start_date"/>
                 <field name="surface"/>
+                <field name="floor_count" widget="floors"
+                       options="{'max_floors': 5}"/>
                 <field name="budget" sum="Total" width="190px"/>
                 <field name="progress" widget="progressbar"/>
                 <field name="currency_id" column_invisible="True"/>
@@ -97,7 +99,7 @@
                                 </group>
                                 <group>
                                     <field name="surface"/>
-                                    <field name="floor_count"/>
+                                    <field name="floor_count" widget="floors"/>
                                 </group>
                             </group>
                         </page>

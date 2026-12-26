@@ -803,3 +803,9 @@ msgstr "Tableau de bord"
 #: code:addons/construction_site/static/src/site_dashboard/site_dashboard.xml:0
 msgid "Sites by state"
 msgstr "Chantiers par état"
+
+#. module: construction_site
+#. odoo-javascript
+#: code:addons/construction_site/static/src/floor_field/floor_field.js:0
+msgid "Floors"
+msgstr "Niveaux"

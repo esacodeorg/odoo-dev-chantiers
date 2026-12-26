@@ -1,0 +1,18 @@
+// Style du widget, rangé sous .o_floor_field pour ne toucher que lui
+.o_floor_field {
+    .o_floor_building {
+        width: 48px;
+    }
+    .o_floor_roof {
+        height: 6px;
+        margin: 0 4px;
+        background-color: #7c2d12;
+        border-radius: 3px 3px 0 0;
+    }
+    .o_floor {
+        height: 10px;
+        margin-top: 2px;
+        background-color: #ea9a3e;
+        border-radius: 2px;
+    }
+}
