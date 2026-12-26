@@ -85,7 +85,7 @@ Chaque vidéo a son étiquette Git : `git checkout video-05` affiche le code tel
 | 28 | Widgets de champ : lire `badge` et `priority`, écrire le nôtre (`standardFieldProps`, registre `fields`, SCSS), le rendre modifiable (`record.update`, `props.readonly`) et lui donner une option (`extractProps`) | [docs/28](docs/28-widgets.md) | `video-28` |
 | 29 | Le site web : page publique `/sites` (`website.layout`, `website.published.mixin`), menu et pied de page par héritage, bloc de construction (`t-snippet`), style SCSS (`web.assets_frontend`) | [docs/29](docs/29-site-web.md) | `video-29` |
 | **Partie 11** | **Qualité et production** | | |
-| 30 | Ranger le projet comme Odoo : un fichier de menus, une vue et un fichier Python par modèle, manifeste et conventions | — | — |
+| 30 | Ranger le projet comme Odoo : conventions du module `sale`, un fichier de menus imbriqués, une vue par modèle, `__init__` et manifeste rangés par groupes | [docs/30](docs/30-ranger-le-projet.md) | `video-30` |
 | 31 | Lire une erreur et déboguer | — | — |
 | 32 | Tests automatisés | — | — |
 | 33 | Performance de l'ORM | — | — |

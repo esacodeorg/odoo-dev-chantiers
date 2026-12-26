@@ -123,19 +123,6 @@
         </field>
     </record>
 
-    <!-- Vidéo 17 : liste des tâches, ouverte par le bouton intelligent -->
-    <record id="construction_site_task_view_list" model="ir.ui.view">
-        <field name="name">construction.site.task.list</field>
-        <field name="model">construction.site.task</field>
-        <field name="arch" type="xml">
-            <list editable="bottom">
-                <field name="name"/>
-                <field name="site_id"/>
-                <field name="is_done"/>
-            </list>
-        </field>
-    </record>
-
     <!-- Vidéo 16 : kanban, une colonne par état -->
     <record id="construction_site_view_kanban" model="ir.ui.view">
         <field name="name">construction.site.kanban</field>
@@ -242,11 +229,5 @@
         <field name="state">code</field>
         <field name="code">records.action_start()</field>
     </record>
-
-    <!-- 4. Menus : l'application, puis l'entrée qui lance l'action -->
-    <menuitem id="construction_site_menu_root" name="Construction"
-              web_icon="construction_site,static/description/icon.png"/>
-    <menuitem id="construction_site_menu_sites" name="Sites"
-              parent="construction_site_menu_root" action="construction_site_action"/>
 
 </odoo>

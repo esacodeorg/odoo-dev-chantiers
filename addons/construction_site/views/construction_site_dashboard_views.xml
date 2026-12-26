@@ -6,7 +6,4 @@
         <field name="name">Dashboard</field>
         <field name="tag">construction_site.dashboard</field>
     </record>
-    <menuitem id="construction_site_menu_dashboard" name="Dashboard"
-              parent="construction_site_menu_root" sequence="1"
-              action="construction_site_dashboard_action"/>
 </odoo>

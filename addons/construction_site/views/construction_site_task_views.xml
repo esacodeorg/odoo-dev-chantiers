@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vidéo 17 : liste des tâches, ouverte par le bouton intelligent
+         (vidéo 30 : rangée dans son propre fichier, une vue par modèle) -->
+    <record id="construction_site_task_view_list" model="ir.ui.view">
+        <field name="name">construction.site.task.list</field>
+        <field name="model">construction.site.task</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="name"/>
+                <field name="site_id"/>
+                <field name="is_done"/>
+            </list>
+        </field>
+    </record>
+</odoo>

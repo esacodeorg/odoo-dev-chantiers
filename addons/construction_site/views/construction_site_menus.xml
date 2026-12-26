@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vidéo 30 : tous les menus de l'application, imbriqués comme dans Odoo
+         (sale_menus.xml). Mêmes identifiants qu'avant : Odoo met à jour, il ne recrée pas. -->
+    <menuitem id="construction_site_menu_root" name="Construction"
+              web_icon="construction_site,static/description/icon.png">
+        <menuitem id="construction_site_menu_dashboard" name="Dashboard"
+                  action="construction_site_dashboard_action" sequence="1"/>
+        <menuitem id="construction_site_menu_sites" name="Sites"
+                  action="construction_site_action" sequence="10"/>
+    </menuitem>
+</odoo>
