@@ -81,7 +81,7 @@ Chaque vidéo a son étiquette Git : `git checkout video-05` affiche le code tel
 | 25 | Contrôleurs HTTP et portail client : `http.route`, `CustomerPortal`, carte `portal.entry`, `portal.mixin`, fiche et PDF dans le portail | [docs/25](docs/25-portail.md) | `video-25` |
 | 26 | L'API externe : les façons de parler à Odoo, JSON-2 (clé API, `/doc`, script Python, erreurs et droits), notre propre API (`/api/sites`, `type='json2'`, `auth='bearer'`), la tester avec Postman, Bruno ou REST Client, pourquoi MCP, serveur MCP et Claude | [docs/26](docs/26-api-externe.md) | `video-26`, `video-26-api`, `video-26-mcp` |
 | **Partie 10** | **Le front-end** | | |
-| 27 | OWL : premier composant | — | — |
+| 27 | OWL : premier composant : action client, `Component` et template, assets, `useService("orm")`, `formattedReadGroup`, `proxy`, `onWillStart`, `doAction` ; pièges OWL 2 → OWL 3 | [docs/27](docs/27-owl.md) | `video-27` |
 | 28 | Widget de champ personnalisé, assets | — | — |
 | 29 | Le site web : layout de base, en-tête et pied de page par héritage, bloc de construction, thème SCSS, page publique | — | — |
 | **Partie 11** | **Qualité et production** | | |

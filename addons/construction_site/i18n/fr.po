@@ -176,6 +176,8 @@ msgid "Cancellation reason"
 msgstr "Motif d'annulation"
 
 #. module: construction_site
+#. odoo-javascript
+#: code:addons/construction_site/static/src/site_dashboard/site_dashboard.js:0
 #: model:ir.model.fields.selection,name:construction_site.selection__construction_site__state__cancel
 msgid "Cancelled"
 msgstr "Annulé"
@@ -286,6 +288,8 @@ msgid "Display Name"
 msgstr "Nom d'affichage"
 
 #. module: construction_site
+#. odoo-javascript
+#: code:addons/construction_site/static/src/site_dashboard/site_dashboard.js:0
 #: model:ir.model.fields,field_description:construction_site.field_construction_site_task__is_done
 #: model:ir.model.fields.selection,name:construction_site.selection__construction_site__state__done
 #: model_terms:ir.ui.view,arch_db:construction_site.report_site
@@ -343,6 +347,8 @@ msgid "If checked, some messages have a delivery error."
 msgstr "Si coché, certains messages ont une erreur de livraison."
 
 #. module: construction_site
+#. odoo-javascript
+#: code:addons/construction_site/static/src/site_dashboard/site_dashboard.js:0
 #: model:ir.model.fields.selection,name:construction_site.selection__construction_site__state__in_progress
 #: model_terms:ir.ui.view,arch_db:construction_site.construction_site_view_search
 msgid "In Progress"
@@ -682,6 +688,8 @@ msgid "This site starts before today. Check the date."
 msgstr "Ce chantier commence avant aujourd'hui. Vérifiez la date."
 
 #. module: construction_site
+#. odoo-javascript
+#: code:addons/construction_site/static/src/site_dashboard/site_dashboard.js:0
 #: model:ir.model.fields.selection,name:construction_site.selection__construction_site__state__todo
 #: model_terms:ir.ui.view,arch_db:construction_site.construction_site_view_search
 msgid "To Start"
@@ -771,3 +779,21 @@ msgstr "Le nom et le client sont obligatoires."
 #: code:addons/construction_site/controllers/api.py:0
 msgid "Customer not found: %s"
 msgstr "Client introuvable : %s"
+
+#. module: construction_site
+#. odoo-javascript
+#: code:addons/construction_site/static/src/site_dashboard/site_dashboard.xml:0
+msgid "Your sites at a glance"
+msgstr "Vos chantiers en un coup d'œil"
+
+#. module: construction_site
+#. odoo-javascript
+#: code:addons/construction_site/static/src/site_dashboard/site_dashboard.xml:0
+msgid "Construction Dashboard"
+msgstr "Tableau de bord des chantiers"
+
+#. module: construction_site
+#: model:ir.actions.client,name:construction_site.construction_site_dashboard_action
+#: model:ir.ui.menu,name:construction_site.construction_site_menu_dashboard
+msgid "Dashboard"
+msgstr "Tableau de bord"

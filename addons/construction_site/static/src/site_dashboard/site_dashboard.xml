@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+    <!-- Vidéo 27 : même nom que static template dans la classe -->
+    <t t-name="construction_site.SiteDashboard">
+        <div class="container py-4">
+            <h1>Construction Dashboard</h1>
+            <p class="text-muted">Your sites at a glance</p>
+            <div class="row g-3 mt-2">
+                <div class="col-md-3" t-foreach="this.state.cards"
+                     t-as="card" t-key="card.state">
+                    <div class="card text-center h-100" role="button"
+                         t-on-click="() => this.openSites(card)">
+                        <div class="card-body">
+                            <div class="display-5 fw-bold"
+                                 t-out="card.count"/>
+                            <div class="text-muted" t-out="card.label"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

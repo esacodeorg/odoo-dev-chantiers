@@ -1,6 +1,6 @@
 {
     'name': 'Construction Sites',
-    'version': '20.0.1.21.0',
+    'version': '20.0.1.22.0',
     'summary': 'Track your construction sites',
     'author': 'esacode',
     'license': 'LGPL-3',
@@ -18,6 +18,13 @@
         'views/construction_site_views.xml',
         'views/res_partner_views.xml',
         'views/construction_site_portal_templates.xml',  # pages du portail (vidéo 25)
+        'views/construction_site_dashboard.xml',  # action client et menu du tableau de bord (vidéo 27)
     ],
+    # fichiers JavaScript et templates OWL, chargés dans l'interface (vidéo 27)
+    'assets': {
+        'web.assets_backend': [
+            'construction_site/static/src/**/*',
+        ],
+    },
     'application': True,
 }
