@@ -1,5 +1,10 @@
+import logging
+
 from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
+
+# Vidéo 31 : un logger par fichier, comme dans Odoo (crm/models/crm_lead.py)
+_logger = logging.getLogger(__name__)
 
 
 class ConstructionSite(models.Model):
@@ -186,6 +191,9 @@ class ConstructionSite(models.Model):
         for site in self:
             if not site.partner_id:
                 raise UserError(self.env._("Choose a customer first."))
+            # Vidéo 31 : une ligne INFO dans le journal (en anglais, les valeurs en arguments)
+            _logger.info("Site %s started by %s",
+                         site.name, self.env.user.name)
         self.write({'state': 'in_progress'})
 
     def action_done(self):

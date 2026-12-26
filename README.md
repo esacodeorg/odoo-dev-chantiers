@@ -86,7 +86,7 @@ Chaque vidéo a son étiquette Git : `git checkout video-05` affiche le code tel
 | 29 | Le site web : page publique `/sites` (`website.layout`, `website.published.mixin`), menu et pied de page par héritage, bloc de construction (`t-snippet`), style SCSS (`web.assets_frontend`) | [docs/29](docs/29-site-web.md) | `video-29` |
 | **Partie 11** | **Qualité et production** | | |
 | 30 | Ranger le projet comme Odoo : conventions du module `sale`, un fichier de menus imbriqués, une vue par modèle, `__init__` et manifeste rangés par groupes | [docs/30](docs/30-ranger-le-projet.md) | `video-30` |
-| 31 | Lire une erreur et déboguer | — | — |
+| 31 | Déboguer : les logs et `_logger`, lire un traceback, le mode développeur, `odoo shell` et `breakpoint()` | [docs/31](docs/31-deboguer.md) | `video-31` |
 | 32 | Tests automatisés | — | — |
 | 33 | Performance de l'ORM | — | — |
 | 34 | Mettre à jour un module : scripts de migration | — | — |
