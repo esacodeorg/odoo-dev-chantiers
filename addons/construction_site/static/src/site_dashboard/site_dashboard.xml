@@ -9,12 +9,23 @@
                 <div class="col-md-3" t-foreach="this.state.cards"
                      t-as="card" t-key="card.state">
                     <div class="card text-center h-100" role="button"
+                         t-attf-style="border-top: 6px solid {{card.color}}"
                          t-on-click="() => this.openSites(card)">
                         <div class="card-body">
                             <div class="display-5 fw-bold"
+                                 t-attf-style="color: {{ card.color }}"
                                  t-out="card.count"/>
                             <div class="text-muted" t-out="card.label"/>
                         </div>
+                    </div>
+                </div>
+            </div>
+            <!-- vidéo 27-4 : le graphique, dessiné dans le canvas -->
+            <div class="card mt-4">
+                <div class="card-body">
+                    <h5 class="card-title">Sites by state</h5>
+                    <div style="height: 320px;">
+                        <canvas t-ref="this.chart.ref"/>
                     </div>
                 </div>
             </div>

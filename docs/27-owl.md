@@ -52,3 +52,10 @@ setup() {
 - Le template : `t-foreach="this.state.cards"`, `t-key`, `t-on-click="() => this.openSites(card)"`, `t-out`.
 
 L'`orm` respecte les droits et les règles multi-société : chacun ne compte que les chantiers qu'il peut voir.
+
+## 27-4 · Couleurs et graphique
+
+- Odoo livre Chart.js (`web/static/lib/Chart`) et l'outil `useChart` (`web/static/src/core/utils/chart_hook.js`) : il charge la librairie avant l'affichage (`loadBundle("web.chartjs_lib")`), dessine le graphique une fois le composant affiché et le redessine à chaque changement. Exemple dans Odoo : le widget `gauge`.
+- Dans la classe : `chart = useChart(() => this.getChartConfig());` ; `getChartConfig()` renvoie la configuration Chart.js (`type: "doughnut"`, les libellés, les nombres et les couleurs des cartes).
+- Dans le template : `<canvas t-ref="this.chart.ref"/>` dans un bloc de hauteur fixe, et `t-attf-style` pour colorer chaque carte.
+- `type` : `"bar"`, `"pie"`, `"line"`… Le reste suit la documentation de Chart.js. Avant de dessiner à la main, voir si les vues graphique et tableau croisé d'Odoo suffisent.

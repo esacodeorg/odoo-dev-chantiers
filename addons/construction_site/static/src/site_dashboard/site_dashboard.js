@@ -2,6 +2,7 @@
 import { Component, onWillStart, proxy, useProps } from "@odoo/owl";
 import { _t } from "@web/core/l10n/translation";
 import { registry } from "@web/core/registry";
+import { useChart } from "@web/core/utils/chart_hook";
 import { useService } from "@web/core/utils/hooks";
 import {
     standardActionServiceProps,
@@ -10,6 +11,8 @@ import {
 export class SiteDashboard extends Component {
     static template = "construction_site.SiteDashboard";
     props = useProps(standardActionServiceProps);
+    // vidéo 27-4 : le graphique, avec Chart.js livré dans Odoo
+    chart = useChart(() => this.getChartConfig());
 
     setup() {
         this.orm = useService("orm");
@@ -27,11 +30,28 @@ export class SiteDashboard extends Component {
             count[group.state] = group.__count;
         }
         this.state.cards = [
-            { state: "todo", label: _t("To Start") },
-            { state: "in_progress", label: _t("In Progress") },
-            { state: "done", label: _t("Done") },
-            { state: "cancel", label: _t("Cancelled") },
+            { state: "todo", label: _t("To Start"), color: "#64748b" },
+            { state: "in_progress", label: _t("In Progress"),
+              color: "#f59e0b" },
+            { state: "done", label: _t("Done"), color: "#16a34a" },
+            { state: "cancel", label: _t("Cancelled"), color: "#dc2626" },
         ].map((card) => ({ ...card, count: count[card.state] || 0 }));
+    }
+
+    // configuration Chart.js : un anneau, une part par état
+    getChartConfig() {
+        const cards = this.state.cards;
+        return {
+            type: "doughnut",
+            data: {
+                labels: cards.map((card) => card.label),
+                datasets: [{
+                    data: cards.map((card) => card.count),
+                    backgroundColor: cards.map((card) => card.color),
+                }],
+            },
+            options: { maintainAspectRatio: false },
+        };
     }
 
     // au clic sur une carte : la liste des chantiers de cet état
