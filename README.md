@@ -83,7 +83,7 @@ Chaque vidéo a son étiquette Git : `git checkout video-05` affiche le code tel
 | **Partie 10** | **Le front-end** | | |
 | 27 | OWL : premier composant : action client, `Component` et template, assets, `useService("orm")`, `formattedReadGroup`, `proxy`, `onWillStart`, `doAction`, couleurs et graphique (`useChart`, Chart.js) ; pièges OWL 2 → OWL 3 | [docs/27](docs/27-owl.md) | `video-27`, `video-27-4` |
 | 28 | Widgets de champ : lire `badge` et `priority`, écrire le nôtre (`standardFieldProps`, registre `fields`, SCSS), le rendre modifiable (`record.update`, `props.readonly`) et lui donner une option (`extractProps`) | [docs/28](docs/28-widgets.md) | `video-28` |
-| 29 | Le site web : layout de base, en-tête et pied de page par héritage, bloc de construction, thème SCSS, page publique | — | — |
+| 29 | Le site web : page publique `/sites` (`website.layout`, `website.published.mixin`), menu et pied de page par héritage, bloc de construction (`t-snippet`), style SCSS (`web.assets_frontend`) | [docs/29](docs/29-site-web.md) | `video-29` |
 | **Partie 11** | **Qualité et production** | | |
 | 30 | Ranger le projet comme Odoo : un fichier de menus, une vue et un fichier Python par modèle, manifeste et conventions | — | — |
 | 31 | Lire une erreur et déboguer | — | — |

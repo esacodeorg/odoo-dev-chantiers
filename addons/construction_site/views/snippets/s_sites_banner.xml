@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vidéo 29 : notre bloc, une bannière vers la page /sites -->
+    <template id="s_sites_banner" name="Our Sites Banner">
+        <section class="s_sites_banner pt64 pb64">
+            <div class="container text-center">
+                <h2>We build your projects</h2>
+                <p class="lead">Villas, buildings and schools.</p>
+                <a href="/sites" class="btn btn-primary">See our sites</a>
+            </div>
+        </section>
+    </template>
+
+    <!-- Rangé dans le groupe Intro de l'éditeur du site -->
+    <template id="snippets" name="Construction Sites Snippets"
+              inherit_id="website.snippets">
+        <xpath expr="//snippets[@id='snippet_structure']"
+               position="inside">
+            <t t-snippet="construction_site.s_sites_banner"
+               string="Our Sites" group="intro"/>
+        </xpath>
+    </template>
+</odoo>

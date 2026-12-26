@@ -85,6 +85,7 @@
                         <group>
                             <field name="start_date"/>
                             <field name="is_public" widget="boolean_toggle"/>
+                            <field name="is_published" widget="boolean_toggle"/>
                             <field name="user_id"
                                    widget="many2one_avatar_user"/>
                         </group>

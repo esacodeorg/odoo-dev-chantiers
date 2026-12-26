@@ -5,7 +5,11 @@ from odoo.exceptions import UserError, ValidationError
 class ConstructionSite(models.Model):
     _name = 'construction.site'
     # Vidéo 14 : le chatter (suivi, activités, messages)
-    _inherit = ['portal.mixin', 'mail.thread', 'mail.activity.mixin']
+    # website.published.mixin : champ is_published, pour publier sur le site (vidéo 29)
+    _inherit = [
+        'portal.mixin', 'mail.thread', 'mail.activity.mixin',
+        'website.published.mixin',
+    ]
     _description = 'Construction Site'
     # Vidéo 22 : Odoo vérifie que les champs check_company sont de la même société que le chantier
     _check_company_auto = True

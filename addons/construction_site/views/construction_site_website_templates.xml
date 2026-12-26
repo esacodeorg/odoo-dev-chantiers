@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vidéo 29 : page /sites, dans le layout du site (en-tête, menu, pied de page) -->
+    <template id="website_sites" name="Our Sites">
+        <t t-call="website.layout">
+            <div id="wrap" class="container py-5">
+                <h1>Our Sites</h1>
+                <p class="lead">Discover the sites we are building.</p>
+                <div class="row g-4">
+                    <div t-foreach="sites" t-as="site" class="col-md-4">
+                        <div class="card card-body h-100 o_site_card">
+                            <h4 t-field="site.name"/>
+                            <p class="text-muted" t-field="site.state"/>
+                            <div class="progress">
+                                <div class="progress-bar"
+                                    t-attf-style="width:#{site.progress}%"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- Vidéo 29 : un lien après le copyright du pied de page, par héritage -->
+    <template id="footer_sites" name="Footer: Our Sites"
+              inherit_id="website.layout">
+        <xpath expr="//span[hasclass('o_footer_copyright_name')]"
+               position="inside">
+            <a href="/sites" class="ms-2">Follow our sites</a>
+        </xpath>
+    </template>
+</odoo>

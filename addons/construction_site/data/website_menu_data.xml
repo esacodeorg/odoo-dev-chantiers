@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vidéo 29 : menu du site, sous le menu principal, après Accueil -->
+    <record id="menu_sites" model="website.menu">
+        <field name="name">Our Sites</field>
+        <field name="url">/sites</field>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence" type="int">20</field>
+    </record>
+</odoo>

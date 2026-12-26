@@ -788,3 +788,40 @@ msgstr ""
 #: code:addons/construction_site/static/src/floor_field/floor_field.js:0
 msgid "Floors"
 msgstr ""
+
+#. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.website_sites
+#: model:website.menu,name:construction_site.menu_sites
+#: model_terms:ir.ui.view,arch_db:construction_site.snippets
+msgid "Our Sites"
+msgstr ""
+
+#. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.website_sites
+msgid "Discover the sites we are building."
+msgstr ""
+
+#. module: construction_site
+#: model:ir.model.fields,field_description:construction_site.field_construction_site__is_published
+msgid "Is Published"
+msgstr ""
+
+#. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.footer_sites
+msgid "Follow our sites"
+msgstr ""
+
+#. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.s_sites_banner
+msgid "We build your projects"
+msgstr ""
+
+#. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.s_sites_banner
+msgid "Villas, buildings and schools."
+msgstr ""
+
+#. module: construction_site
+#: model_terms:ir.ui.view,arch_db:construction_site.s_sites_banner
+msgid "See our sites"
+msgstr ""

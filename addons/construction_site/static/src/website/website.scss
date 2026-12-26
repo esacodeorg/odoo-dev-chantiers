@@ -1,0 +1,22 @@
+// Vidéo 29 : style de la page /sites et de la bannière (paquet web.assets_frontend)
+// $primary : la couleur principale du site, elle suit le thème
+
+.o_site_card {
+    border: 0;
+    border-top: 4px solid $primary;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s;
+
+    &:hover {
+        transform: translateY(-4px);
+    }
+}
+
+.s_sites_banner {
+    background: linear-gradient(135deg, #0b3b34, #0aa195);
+    color: #fff;
+
+    h2 {
+        color: #fff;
+    }
+}
