@@ -113,7 +113,7 @@ msgid "All tasks must be done before closing the site."
 msgstr ""
 
 #. module: construction_site
-#: model:ir.model.fields,field_description:construction_site.field_construction_site__surface
+#: model:ir.model.fields,field_description:construction_site.field_construction_site__area
 msgid "Area (m²)"
 msgstr ""
 

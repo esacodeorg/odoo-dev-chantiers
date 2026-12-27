@@ -53,7 +53,9 @@ class ConstructionSite(models.Model):
     description = fields.Text(string='Description')
 
     # Vidéo 07 : types de champs
-    surface = fields.Float(string='Area (m²)', digits=(10, 2))
+    # Étape 34 : renommé (anciennement surface) ; la colonne est renommée par
+    # migrations/20.0.1.30.0/pre-rename_surface.py, sans perte de données
+    area = fields.Float(string='Area (m²)', digits=(10, 2))
     floor_count = fields.Integer(string='Number of Floors', default=1)
     is_public = fields.Boolean(string='Public Contract')
     photo = fields.Image(string='Photo', max_width=1024, max_height=1024)
