@@ -1,0 +1,14 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Tests construction_site",
+            "type": "process",
+            "command": "docker",
+            "args": ["compose", "run", "--rm", "odoo", "odoo",
+                     "-d", "chantiers_test", "-u", "construction_site",
+                     "--test-tags", "/construction_site"],
+            "problemMatcher": []
+        }
+    ]
+}

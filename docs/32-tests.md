@@ -34,4 +34,5 @@ docker compose run --rm odoo odoo -d chantiers_test -i construction_site --test-
 - Un seul test : `--test-tags /construction_site:TestConstructionSite.test_done_requires_tasks`.
 - Un test vérifie une seule chose, avec un nom qui la dit. Chaque règle métier importante a son test.
 - Un bug corrigé : d'abord le test qui le montre. Les tests avant chaque commit, sur une base à part.
+- Sans taper de commande : le menu de l'insecte (mode développeur) › « Exécuter les tests unitaires » ouvre HOOT, les tests JavaScript de l'interface d'Odoo, pas nos tests Python. Pour nos tests, VS Code lance la commande à notre place : `.vscode/tasks.json` (tâche « Tests construction_site »), puis menu Terminal › Exécuter la tâche. La base `chantiers_test` doit déjà exister (créée par la commande avec `-i` de la partie 1).
 - Plus tard : `Form` (simuler un formulaire), `HttpCase` (une page dans un vrai navigateur), l'intégration continue sur GitHub (vidéo 35).
