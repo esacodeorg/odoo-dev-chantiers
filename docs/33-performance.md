@@ -7,7 +7,7 @@ Objectif : mesurer avant d'optimiser, puis éviter les erreurs de performance le
 - Dans Odoo, ce qui coûte le plus cher, ce sont souvent les requêtes SQL envoyées à la base.
 - Le profileur, en mode développeur : menu de l'insecte › « Activer le profilage ». Une fenêtre demande une durée (5 minutes, 1 heure…) : passé ce délai, il se coupe tout seul. À utiliser avec prudence en production, car il ajoute de la charge au serveur.
 - Recliquer sur « Activer le profilage » pour enregistrer (« Enregistrer le sql » coché), faire l'action à mesurer, puis couper l'interrupteur.
-- Résultats : Paramètres › Technique › Profils. Une ligne par appel du navigateur, regroupées par session ; colonne « Nombre de requêtes » (masquée par défaut). La liste des chantiers (`web_search_read`) : 6 requêtes.
+- Résultats : Paramètres › Technique › Profils. Une ligne par appel du navigateur, regroupées par session ; colonne « Nombre de requêtes » (masquée par défaut). La liste des chantiers (`web_search_read`) : 6 requêtes (2 vérifications internes, les chantiers avec `LIMIT 80`, 2 pour les étiquettes, 1 pour les clients).
 - Dans la fiche d'un profil, le bouton « SQL queries » liste chaque requête, sa durée, et « Explain Analyze ».
 - Odoo supprime les profils de plus de 30 jours.
 - Pour surveiller dans la durée : `assertQueryCount` (`odoo/tests/common.py`), utilisé par Odoo dans ses tests de performance (`crm/tests/test_performances.py`).
