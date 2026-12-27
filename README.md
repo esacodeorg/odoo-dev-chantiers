@@ -88,6 +88,7 @@ Chaque vidéo a son étiquette Git : `git checkout video-05` affiche le code tel
 | 30 | Ranger le projet comme Odoo : conventions du module `sale`, un fichier de menus imbriqués, une vue par modèle, `__init__` et manifeste rangés par groupes | [docs/30](docs/30-ranger-le-projet.md) | `video-30` |
 | 31 | Déboguer : les logs et `_logger`, lire un traceback, le mode développeur, `odoo shell` et `breakpoint()` | [docs/31](docs/31-deboguer.md) | `video-31` |
 | 32 | Tests automatisés : premier test, un test qui échoue, lancer un seul test, les bonnes habitudes | [docs/32](docs/32-tests.md) | `video-32` |
+| 33 | Performance : le profileur, `assertQueryCount`, le piège de la boucle et `_read_group`, `index=True`, créations en lot | [docs/33](docs/33-performance.md) | `video-33` |
 | 33 | Performance de l'ORM | — | — |
 | 34 | Mettre à jour un module : scripts de migration | — | — |
 | 35 | Git, déploiement et publication sur l'Odoo Apps Store (apps.odoo.com) | — | — |

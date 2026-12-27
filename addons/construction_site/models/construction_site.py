@@ -78,8 +78,12 @@ class ConstructionSite(models.Model):
 
     @api.depends('task_ids')
     def _compute_task_count(self):
+        # Vidéo 33 : une seule requête pour tous les chantiers, comme project (project_project.py)
+        data = self.env['construction.site.task']._read_group(
+            [('site_id', 'in', self.ids)], ['site_id'], ['__count'])
+        counts = dict(data)
         for site in self:
-            site.task_count = len(site.task_ids)
+            site.task_count = counts.get(site, 0)
 
     # Vidéo 17 : bouton intelligent, les tâches de ce chantier
     def action_view_tasks(self):
