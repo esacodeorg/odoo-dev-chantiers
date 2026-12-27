@@ -90,6 +90,7 @@ Chaque vidéo a son étiquette Git : `git checkout video-05` affiche le code tel
 | 32 | Tests automatisés : premier test, un test qui échoue, lancer un seul test, les bonnes habitudes | [docs/32](docs/32-tests.md) | `video-32` |
 | 33 | Performance : le profileur, `assertQueryCount`, le piège de la boucle et `_read_group`, `index=True`, créations en lot | [docs/33](docs/33-performance.md) | `video-33` |
 | 34 | Migration : renommer un champ sans perdre ses données (script `pre`), corriger les données (script `post`), tester sur une copie neutralisée, `upgrade_code` et OpenUpgrade pour changer de version d'Odoo | [docs/34](docs/34-migration.md) | `video-34` |
+| 35 | Git (`.gitignore`, branche par version, push), tests à chaque push avec GitHub Actions, réglages de production (`workers`, `list_db` et `dbfilter`, nginx), publication sur l'Odoo Apps Store | [docs/35](docs/35-git-tests-deploiement.md) | `video-35` |
 | 35 | Git, déploiement et publication sur l'Odoo Apps Store (apps.odoo.com) | — | — |
 | **Bonus** | | | |
 | B1 | Installer Odoo 20 sans Docker | — | — |

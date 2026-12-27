@@ -1,0 +1,26 @@
+# Video 35: on every push, GitHub runs the module tests in Odoo 20.
+name: Tests
+
+on: [push, pull_request]
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    container:
+      image: odoo:20
+      options: --user root
+    services:
+      db:
+        image: postgres:17
+        env:
+          POSTGRES_USER: odoo
+          POSTGRES_PASSWORD: odoo
+          POSTGRES_DB: postgres
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the module and run its tests
+        run: >
+          odoo --db_host db -r odoo -w odoo -d test
+          --addons-path "$GITHUB_WORKSPACE/addons"
+          -i construction_site --test-tags /construction_site
+          --stop-after-init

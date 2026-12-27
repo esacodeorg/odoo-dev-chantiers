@@ -3,6 +3,7 @@
     'version': '20.0.1.30.0',
     'summary': 'Track your construction sites',
     'author': 'esacode',
+    'website': 'https://www.esacode.org',
     'license': 'LGPL-3',
     'category': 'Services',
     'depends': ['base', 'mail', 'portal', 'website'],  # website : site public (vidéo 29)
