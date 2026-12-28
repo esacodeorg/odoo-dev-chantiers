@@ -64,7 +64,32 @@ Dans VS Code, **Extensions**, chercher Claude Code. Vérifier l'éditeur avant d
 4. Il lit la source d'Odoo 20 avant d'écrire. Il propose un script python qui modifierait tout d'un coup : refusé, car aucun diff ne serait relu. Il modifie alors fichier par fichier : champ, `models.Constraint`, vues `list` et formulaire, version du manifeste, `fr.po`, un test.
 5. Les tests échouent d'abord : `FATAL: role "esacode" does not exist`. C'est l'environnement, pas le code. Le rôle PostgreSQL est créé (le mot de passe sudo est tapé par toi, jamais donné à l'IA), puis : `0 failed, 0 error(s) of 9 tests`.
 
-## B3-4 · Les bonnes pratiques
+## B3-4 · Un module complet : le registre des incidents de cybersécurité
+
+Le besoin : un e-mail « Facture en retard, cliquez ici » arrive sur un chantier. Sans registre, personne ne sait où le signaler ni qui s'en occupe. Le prompt sert de cahier des charges (mode **Manual**, en anglais) :
+
+   > Create a new Odoo 20 Community module in addons/security_incident: a register of cybersecurity incidents for the company. Model security.incident (inherits mail.thread): name, incident_type (phishing, leaked password, lost device, ransomware, other), severity (low, medium, high, critical), reporter_id (res.users, default current user), date (default now), description, actions_taken, state (new, in_progress, resolved; tracked). Buttons Start and Resolve; resolving without actions_taken raises a UserError. Views: kanban grouped by state, list, form with statusbar and chatter, search with filters by severity and state. Menu Security Incidents. Security: a group Security Manager; only its members can read and write incidents (Odoo 20 ir.access). Demo data: 3 incidents. Strings in English, and i18n/fr.po with every French translation. Tests in tests/. The Odoo 20 source is in /usr/lib/python3/dist-packages/odoo. Run the tests with the command from CLAUDE.md and fix until they pass.
+
+Déroulé (environ une demi-heure, chaque fichier relu et accepté) :
+
+1. Il lit le projet, la source d'Odoo 20 et le module `maintenance` comme exemple. Il propose un script qui écrit tout : refusé, un fichier à la fois.
+2. Il écrit le manifeste, le modèle `security.incident` (statut suivi), un privilège et le groupe *Security Manager* (administrateur inclus), les droits au format `ir.access` d'Odoo 20, les vues, le menu, 3 incidents de démonstration et les tests.
+3. Premier essai : 5 tests sur 6. Dans Odoo 20, un changement suivi devient un message de type `tracking` : il le vérifie dans la source du module `mail`, corrige le test, puis 6 sur 6.
+4. Il exporte les textes du module et écrit `i18n/fr.po` ; les tests repassent avec le français chargé.
+5. Son résumé signale ce qui peut surprendre : les données de démonstration restent en anglais, et les cartes du kanban ne se déplacent pas, pour que la règle « pas de résolution sans actions menées » ne soit pas contournée.
+
+Vérification dans Odoo, sur une base de démonstration en français :
+
+```bash
+odoo db init secu --with-demo --language fr_FR
+odoo -d secu -i security_incident --addons-path=addons --http-port=8899
+```
+
+Menu *Incidents de sécurité* : kanban par statut, liste, filtres par gravité et statut. Un incident « hameçonnage, gravité élevée » est déclaré, démarré, puis *Résoudre* sans actions menées est refusé ; une fois les actions décrites, il est résolu, chaque étape tracée dans l'historique.
+
+Les bases restent indispensables : ce sont elles qui permettent de juger le travail (un droit d'accès manquant cache un menu, une règle métier se prouve par un test, une traduction couvre chaque texte).
+
+## B3-5 · Les bonnes pratiques
 
 - **Une tâche, un commit.** Relire les fichiers dans Source Control, un message clair, puis pousser seulement après vérification.
 - **Les secrets.** `.env` est dans `.gitignore`. Pour que l'assistant ne le lise pas, `.claude/settings.json` :
@@ -84,3 +109,7 @@ Dans VS Code, **Extensions**, chercher Claude Code. Vérifier l'éditeur avant d
 - **Vérifier l'éditeur** de toute extension avant de l'installer.
 
 Si l'IA se trompe : les tests le montrent, et un commit par tâche permet de revenir en arrière en une commande.
+
+## Conclusion de la série
+
+La vidéo 36 rappelle l'objectif de départ, développer un vrai module Odoo 20 Community de A à Z, et le chemin parcouru. Pour une question ou un thème à proposer : [www.esacode.org](https://www.esacode.org) ou les commentaires des vidéos.
