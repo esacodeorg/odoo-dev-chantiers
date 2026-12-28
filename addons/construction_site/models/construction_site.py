@@ -118,7 +118,6 @@ class ConstructionSite(models.Model):
                 }
             }
 
-    # Vidéo 10 : nom affiché, « Villa Cocody (Mme Kouassi) »
     # Vidéo 25 : adresse de la fiche dans le portail (portal.mixin)
     def _compute_access_url(self):
         super()._compute_access_url()
@@ -130,6 +129,7 @@ class ConstructionSite(models.Model):
         self.ensure_one()
         return self.name
 
+    # Vidéo 10 : nom affiché, « Villa Cocody (Mme Kouassi) »
     @api.depends('name', 'partner_id.name')
     def _compute_display_name(self):
         for site in self:

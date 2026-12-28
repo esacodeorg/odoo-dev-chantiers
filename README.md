@@ -91,7 +91,6 @@ Chaque vidéo a son étiquette Git : `git checkout video-05` affiche le code tel
 | 33 | Performance : le profileur, `assertQueryCount`, le piège de la boucle et `_read_group`, `index=True`, créations en lot | [docs/33](docs/33-performance.md) | `video-33` |
 | 34 | Migration : renommer un champ sans perdre ses données (script `pre`), corriger les données (script `post`), tester sur une copie neutralisée, `upgrade_code` et OpenUpgrade pour changer de version d'Odoo | [docs/34](docs/34-migration.md) | `video-34` |
 | 35 | Git (`.gitignore`, branche par version, push), tests à chaque push avec GitHub Actions, réglages de production (`workers`, `list_db` et `dbfilter`, nginx), publication sur l'Odoo Apps Store | [docs/35](docs/35-git-tests-deploiement.md) | `video-35` |
-| 35 | Git, déploiement et publication sur l'Odoo Apps Store (apps.odoo.com) | — | — |
 | **Bonus** | | | |
 | B1 | Installer Odoo 20 sans Docker : paquet `.deb` sur Ubuntu Desktop 24.04 (Centre d'applications, apt, dépôt), sources sur Ubuntu Server 26.04 (venv, `--http-interface`), installateur Windows (services, `odoo.conf`) | [docs/B1](docs/B1-installer-sans-docker.md) | — |
 | B2 | Odoo 17, 18, 20 : ce qui a changé. Porter un module d'Odoo 17 : version du manifeste, `ir.access`, `list`, fin d'`attrs` ; pièges silencieux (`aggregator`, `models.Constraint`, `_compute_display_name`, `<chatter/>`) ; `upgrade_code`, `read_group`, OWL 3, dépréciations « Since 20.0 » | [docs/B2](docs/B2-odoo-17-18-20.md) | — |
