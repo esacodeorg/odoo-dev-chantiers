@@ -4,7 +4,15 @@ Objectif : installer un assistant de code, lui donner le contexte du projet, lui
 
 L'outil montré est Claude Code (Anthropic), celui que l'on utilise chez esacode. Il en existe d'autres (GitHub Copilot, Cursor, ChatGPT) : les bonnes pratiques ci-dessous valent pour tous.
 
-## B3-1 · Préparer son poste
+## B3-1 · Coder à l'heure de l'IA
+
+Un assistant de code n'est pas un moteur de recherche : il lit le projet, propose du code, modifie les fichiers, lance les commandes et les tests. Le développeur valide chaque étape.
+
+- **Ce que ça apporte** : sur ce dépôt, un champ, une contrainte, les vues, la traduction et un test ont été faits en quelques minutes, chaque modification relue (voir B3-3). En lisant le projet, l'assistant a aussi relevé deux vraies erreurs dans la documentation.
+- **Les bases restent indispensables** : l'IA se trompe avec assurance, par exemple avec du code d'une ancienne version (`<tree>` au lieu de `<list>`, `attrs` au lieu de `invisible`). Sans savoir lire une vue ou une contrainte, impossible de relire son travail.
+- **Quatre points de vigilance** : la sécurité (ni mot de passe, ni clé, ni données clients dans la conversation), les tests (eux seuls disent si le code marche), la formation (les outils changent vite) et le coût (un abonnement payant).
+
+## B3-2 · Préparer son poste
 
 Claude Code demande un abonnement payant (Pro, Max, Team, Enterprise) ou un compte Console. L'offre gratuite ne suffit pas.
 
@@ -45,7 +53,7 @@ claude --version
 
 Dans VS Code, **Extensions**, chercher Claude Code. Vérifier l'éditeur avant d'installer : **Anthropic**, badge vérifié, identifiant `anthropic.claude-code`. Au premier lancement, la connexion se fait avec ton compte, dans le navigateur.
 
-## B3-2 · Contexte et tâche
+## B3-3 · Contexte et tâche
 
 1. Ouvrir le dépôt et lancer `claude`. Le projet déclare un serveur MCP : on peut continuer sans. Règle : n'active que ce que tu connais.
 2. `/init` : Claude lit le projet et écrit `CLAUDE.md` (commandes, structure, conventions). Il demande une permission par commande : n'accepter que des lectures. Sur ce dépôt, il a relevé deux vraies erreurs (README, commentaire), vérifiées puis corrigées.
@@ -56,7 +64,7 @@ Dans VS Code, **Extensions**, chercher Claude Code. Vérifier l'éditeur avant d
 4. Il lit la source d'Odoo 20 avant d'écrire. Il propose un script python qui modifierait tout d'un coup : refusé, car aucun diff ne serait relu. Il modifie alors fichier par fichier : champ, `models.Constraint`, vues `list` et formulaire, version du manifeste, `fr.po`, un test.
 5. Les tests échouent d'abord : `FATAL: role "esacode" does not exist`. C'est l'environnement, pas le code. Le rôle PostgreSQL est créé (le mot de passe sudo est tapé par toi, jamais donné à l'IA), puis : `0 failed, 0 error(s) of 9 tests`.
 
-## B3-3 · Les bonnes pratiques
+## B3-4 · Les bonnes pratiques
 
 - **Une tâche, un commit.** Relire les fichiers dans Source Control, un message clair, puis pousser seulement après vérification.
 - **Les secrets.** `.env` est dans `.gitignore`. Pour que l'assistant ne le lise pas, `.claude/settings.json` :
