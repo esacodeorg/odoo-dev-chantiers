@@ -94,7 +94,7 @@ Chaque vidéo a son étiquette Git : `git checkout video-05` affiche le code tel
 | 35 | Git, déploiement et publication sur l'Odoo Apps Store (apps.odoo.com) | — | — |
 | **Bonus** | | | |
 | B1 | Installer Odoo 20 sans Docker : paquet `.deb` sur Ubuntu Desktop 24.04 (Centre d'applications, apt, dépôt), sources sur Ubuntu Server 26.04 (venv, `--http-interface`), installateur Windows (services, `odoo.conf`) | [docs/B1](docs/B1-installer-sans-docker.md) | — |
-| B2 | Odoo 17, 18, 20 : ce qui a changé | — | — |
+| B2 | Odoo 17, 18, 20 : ce qui a changé. Porter un module d'Odoo 17 : version du manifeste, `ir.access`, `list`, fin d'`attrs` ; pièges silencieux (`aggregator`, `models.Constraint`, `_compute_display_name`, `<chatter/>`) ; `upgrade_code`, `read_group`, OWL 3, dépréciations « Since 20.0 » | [docs/B2](docs/B2-odoo-17-18-20.md) | — |
 | B3 | L'IA au service du développeur Odoo | — | — |
 
 ## Avant de développer
